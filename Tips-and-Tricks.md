@@ -1,4 +1,4 @@
-# Good to know:
+**Themes**
 
 The Cinnamon theme can be changed using gsettings. For instance, to use the "Air" theme, install it in ~/.themes or in /usr/share/themes and type:
 
