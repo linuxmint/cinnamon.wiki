@@ -1,1 +1,0 @@
-Here is the general structure of Cinnamon.
