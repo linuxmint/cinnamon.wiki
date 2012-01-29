@@ -10,4 +10,14 @@ For example :
 
 > const Meta = imports.gi.Meta;
 
-will provide access to the "meta" module of muffin.
+will provide access to the "meta" module of muffin, and :
+
+> const Layout = imports.ui.layout;
+
+will provide access to the layout.js module of Cinnamon.
+
+For now, we'll focus on the Javascript part of Cinnamon's code, since it is where the all the UI elements are defined and this is what Cinnamon is mainly about.
+
+The main file in the JS code is "main.js" : it is responsible for initializing the different elements of the UI and positionning them.
+Everything is done is "start" function of that module.
+There (and in a lot of other places), we access an object called "global" which is an instance of the "CinnamonGlobal" class defined in "src/cinnamon-global.c". That object provides access to a lot of core functionalities and objects, such as the screen and the window manager for example.
