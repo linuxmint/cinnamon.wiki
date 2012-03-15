@@ -1,2 +1,2 @@
-Please go to https://translations.launchpad.net/linuxmint/isadora/+pots/cinnamon if you want to translate Cinnamon in your language or improve existing translations.
-Some languages are still missing sentences. So far some 15 languages are finished. But of course improvements for finished languages are also welcome.Amharic, Bosnian, Bulgarian, Croatian, Danish, Finnish, French, Italian, Polish, Russian, Serbian, Slovak, Slovenian, Spanish and Telugu
+Please go to https://translations.launchpad.net/linuxmint/isadora/+pots/cinnamon if you want to translate Cinnamon in your language or improve existing translations.  
+Some languages are still missing sentences. So far some 15 languages are finished. But of course improvements for finished languages are also welcome.
