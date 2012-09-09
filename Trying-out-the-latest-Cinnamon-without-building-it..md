@@ -1,3 +1,5 @@
+##For Mint and Ubuntu
+
 ###From a terminal:
 
     sudo add-apt-repository ppa:gwendal-lebihan-dev/cinnamon-nightly
