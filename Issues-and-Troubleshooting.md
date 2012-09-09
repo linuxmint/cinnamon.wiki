@@ -34,6 +34,6 @@ By all means, file an issue for it - again, being as descriptive as possible, an
 
 ###Other resources
 
-Feel free to connect to `irc.spotchat.org` with your favorite IRC client, and join us on #linuxmint-help if you have other questions for which you might need immediate assistance.
+Feel free to connect to `irc.spotchat.org` with your favorite IRC client, and join us on `#linuxmint-help` if you have other questions for which you might need immediate assistance.
 
 You can also go to the [forums](http://forums.linuxmint.com/viewforum.php?f=208) and ask questions there.
