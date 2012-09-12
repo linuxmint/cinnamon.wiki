@@ -1,6 +1,7 @@
-## Add APT sources repositories
+## Debian-based system
+### Add APT sources repositories
 
-###Open /etc/apt/sources.list
+####Open /etc/apt/sources.list
 For each deb line, add the same line with deb replaced with deb-src.
 For instance, here's how it should look in Linux Mint 13:
 
@@ -18,9 +19,9 @@ For instance, here's how it should look in Linux Mint 13:
 
 
 ____________________________________
-## Install all the packages needed to compile muffin and cinnamon
+### Install all the packages needed to compile muffin and cinnamon
 
-###In a terminal:
+####In a terminal:
 
     apt update
     apt install dpkg-dev
@@ -28,17 +29,17 @@ ____________________________________
     apt build-dep cinnamon
 
 ____________________________________
-## Get the latest git code for muffin and cinnamon
+### Get the latest git code for muffin and cinnamon
 
-###In a terminal:
+####In a terminal:
 
     git clone git://github.com/linuxmint/muffin.git
     git clone git://github.com/linuxmint/Cinnamon.git
 
 ____________________________________
-## Compile and install the new Muffin
+### Compile and install the new Muffin
 
-###In a terminal:
+####In a terminal:
 
     cd muffin
     dpkg-buildpackage
@@ -55,9 +56,9 @@ Then make sure to install the packages you just built, in particular:
 To install these, you can use "dpkg -i" in the terminal. Assuming there are no other debs in the directory, you could type "sudo dpkg -i *.deb".
 
 _____________________________________
-##Compile and install the new Cinnamon
+### Compile and install the new Cinnamon
 
-###In a terminal:
+#### In a terminal:
 
     cd Cinnamon
     dpkg-buildpackage
