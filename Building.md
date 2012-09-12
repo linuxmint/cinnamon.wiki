@@ -42,6 +42,7 @@ ____________________________________
 
     cd muffin
     dpkg-buildpackage
+    cd ..   # the .deb files are in the parent directory
 
 Then make sure to install the packages you just built, in particular:
 
