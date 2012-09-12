@@ -1,4 +1,4 @@
-## Debian-based system
+## Debian-based systems
 ### Add APT sources repositories
 
 ####Open /etc/apt/sources.list
