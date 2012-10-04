@@ -50,7 +50,7 @@ Then make sure to install the packages you just built, in particular:
     libmuffin-dev
     gir1.2-muffin-3.0
     libmuffin0
-    muffin (not needed to compile cinnamon, but you may as well if muffin is already installed on your     system)
+    muffin (not needed to compile cinnamon, but you may as well if muffin is already installed on your system)
     muffin-common
 
 To install these, you can use "dpkg -i" in the terminal. Assuming there are no other debs in the directory, you could type "sudo dpkg -i *.deb".
