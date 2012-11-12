@@ -61,6 +61,7 @@ _____________________________________
 #### In a terminal:
 
     cd Cinnamon
+    ./autogen.sh
     dpkg-buildpackage
 
 This produces a cinnamon deb file in the parent directory, which you can install with gdebi or dpkg -i.
