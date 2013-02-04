@@ -8,4 +8,6 @@
 
 ##For Arch Linux
 
+###From a terminal:
+
     sudo pacman -S community/muffin community/cinnamon
