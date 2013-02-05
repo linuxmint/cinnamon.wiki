@@ -15,3 +15,6 @@ _Also, applet will provide an initial json file.  I guess we copy it to .config/
 Please add to, comment, etc.. so we can crystalize just what we want.
 
 -mtwebster
+
+__Questions__
+* Lusito: We support multiple instances of the same applet. What if an applet needs a config "schema" for each instance ?
