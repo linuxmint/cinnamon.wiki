@@ -18,6 +18,4 @@ Please add to, comment, etc.. so we can crystalize just what we want.
 
 __Questions__
 * Lusito: We support multiple instances of the same applet. What if an applet needs a config "schema" for each instance ?
-    `I'm thinking in whatever directory structure we store our 'active' configurations`
-    `(in ~/.cinnamon/appletconfig/applet@mtwebster.org for instance) we can suffix the`
-    `file with the instance ID, or place it in a subdir of that directory with the subdir named for the instance ID.`
+_I'm thinking in whatever directory structure we store our 'active' configurations (in ~/.cinnamon/appletconfig/applet@mtwebster.org for instance) we can suffix the file with the instance ID, or place it in a subdir of that directory with the subdir named for the instance ID._
