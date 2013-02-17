@@ -4,94 +4,103 @@ Applet and Desklet Settings Reference
 Widget Types and required fields
 -
 ###checkbox    
-* type
-* default
-* description
+* type : should be "checkbox"
+* default : **true** or **false** (no quotes)
+* description : String describing the setting
 
 A simple checkbox that controls a **boolean** type value
 ___
 ###entry
-* type
-* default
-* description
+* type : should be "entry"
+* default : default string value
+* description : String describing the setting
 
 A text entry field that stores a **string**
 ___
 ###colorchooser
-* type
-* default
-* description
+* type : should be "colorchooser"
+* default : default color string - can be `"red"` or `"rgba(x,x,x,x)"`, etc...
+* description : String describing the setting
 
 A Color button that lets you choose a RGBA color code as a **string**
 ___
 ###radiogroup
-* type
-* default
-* description
-* options
+* type : should be "radiogroup"
+* default : default value from the list of options, or it can be a custom value if `custom` is defined
+* description : String describing the setting
+* options : node of desc:val pair options, where desc is the displayed option name, val is the stored value
 
 A group of radio buttons whose description and values are defined by `options` in `description:value` pairs.  Values may be **string** or **number**.  One option entry may also have a value of *`custom`*, and a text entry will be provided next to that option, to allow entering a custom value.
+
+options might be:
+
+    options : {
+        "Option 1" : "this value",
+        "Option 2" : "that value",
+        "Option 3" : "other value"
+    }
+
 ___
 ###filechooser
-* type
-* description
-* default
-* select-dir  (*optional*)
-* allow-none  (*optional*)
+* type : should be "filechooser"
+* description : String describing the setting
+* default : Default filename to use
+* select-dir  (*optional*) - true or false, or leave off entirely.  Forces directory selection.
+* allow-none  (*optional*) - true or false, or leave off entirely.  Allows no file to be selected
 
 Opens a file picker dialog to allow you to choose a filename.  If `select-dir` is `true`, it will only allow directories to be selected.  If `allow-none` is `true`, A checkbox is added, that allows you to *unset* the chosen file.  Stores as a **string**.
 ___
 ###iconfilechooser
-* type
-* description
-* default
+* type : should be "iconfilechooser"
+* description : String describing the setting
+* default : default icon path or icon name to use
 
 Provides a preview button and text entry field.  You can open a file dialog to pick an image-type file, or enter a registered icon name in the text field.  Stores as a **string**.
 ___
 ###combobox
-* type
-* default
-* description
-* options
+* type : should be "combobox"
+* default : default value to set
+* description : String describing the setting
+* options : node of desc:val pair options, where desc is the displayed option name, val is the stored value
 
 Provides a dropdown list from which you can select from `description:value` pairs defined by `options`.  The values can be **string** or **number**.
 ___
 ###spinbutton
-* type
-* default
-* min
-* max
-* units
-* step
-* description
+* type : should be "spinbutton"
+* default : default value to use - int or leading 0 float
+* min : minimum value
+* max : maximum value
+* units : String describing what the number is a unit of (pixels, bytes, etc..)
+* step : adjustment amount
+* description : String describing the setting
 
 Provides a spin button and entry for changing setting a **number** value.  This can be integer or floating point format.  For floating point, all values must have leading 0's.
 ___
 ###scale
-* type
-* default
-* min
-* max
-* step
-* description
+* type : should be "scale"
+* default : default value to use - int or leading 0 float
+* min : minimum value
+* max : maximum value
+* step : adjustment amount
+* description : String describing the setting
 
 Provides a scale widget to allow you to pick a **number** value between min and max, by step amount.  Integer or floating point numbers can be used.  For floating point, all values must have leading 0's.
 ___
 ###header
-* type
-* description
+* type : should be "header"
+* description : String to display as a bold header
 
 A *non-setting* widget, this provides a bold-faced label for assisting in organizing your settings
 ___
 ###separator
-* type
+* type : should be "separator"
 
 A *non-setting* widget, this draws a horizontal separator for assisting in organizing your settings
 ___
 ###button
-* type
-* description
-* callback
+* type : should be "button"
+* description : Label for the button
+* callback : string of callback method name (no "this", just "myFunc")
 
 A *non-setting* widget, this provides a button, which, when clicked, activates the `callback` method in your applet.  **Note: the callback value should be a string of the method name only.  For instance, to call `this.myCallback()`, you would put "myCallback" for the callback value.**
 ___
