@@ -184,21 +184,21 @@ ___
 Binding Directions
 --
 
-**`AppletSettings.BindingDirection.SYNC_ONCE`**
-**`DeskletSettings.BindingDirection.SYNC_ONCE`**
+**`AppletSettings.BindingDirection.SYNC_ONCE`
+`DeskletSettings.BindingDirection.SYNC_ONCE`**
 
 *  Only set the property this one time, no permanent binding is set up.  This is useful if you have a setting you wish to read at startup only, but allow it to be changed (by the user or otherwise) during runtime, and those changes not stored.
 
 ___
 
-**`AppletSettings.BindingDirection.ONE_WAY`**
-**`DeskletSettings.BindingDirection.ONE_WAY`**
+**`AppletSettings.BindingDirection.ONE_WAY`
+`DeskletSettings.BindingDirection.ONE_WAY`**
 
 *  Set the property at binding time, and automatically update the property and execute the callback when the setting file changes.  This is probably the most common mode.
 
 ___
 
-**`AppletSettings.BindingDirection.BIDIRECTIONAL`**
-**`DeskletSettings.BindingDirection.BIDIRECTIONAL`**
+**`AppletSettings.BindingDirection.BIDIRECTIONAL`
+`DeskletSettings.BindingDirection.BIDIRECTIONAL`**
 
 *  Same behavior as `BindingDirection.ONE_WAY`, but also allows the applet to update the settings file simply by changing the value of the property.
