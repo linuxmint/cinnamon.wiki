@@ -116,7 +116,7 @@ ___
 AppletSettings/DeskletSettings provider public methods
 --
 
-`boolean   bindBoolean(sync_type, key_name, applet_var, applet_callback, user_data)`
+**`boolean   bindBoolean(sync_type, key_name, applet_var, applet_callback, user_data)`**
 
 Binds a **boolean**-type setting to the applet_var property
 
@@ -129,7 +129,7 @@ Binds a **boolean**-type setting to the applet_var property
 
 ___
 
-`boolean   bindString(sync_type, key_name, applet_var, applet_callback, user_data)`
+**`boolean   bindString(sync_type, key_name, applet_var, applet_callback, user_data)`**
 
 Binds a **string**-type setting to the applet_var property
 
@@ -142,7 +142,7 @@ Binds a **string**-type setting to the applet_var property
 
 ___
 
-`boolean   bindNumber(sync_type, key_name, applet_var, applet_callback, user_data)`
+**`boolean   bindNumber(sync_type, key_name, applet_var, applet_callback, user_data)`**
 
 Binds a **number**-type setting to the applet_var property
 
@@ -155,7 +155,7 @@ Binds a **number**-type setting to the applet_var property
 
 ___
 
-`getValue(key_name)`
+**`getValue(key_name)`**
 
 Returns the currently stored value of the key `key_name`.  May be **boolean**, **string**, or **number**.
 
@@ -163,7 +163,7 @@ Returns the currently stored value of the key `key_name`.  May be **boolean**, *
 
 ___
 
-`setValue(key_name, value)`
+**`setValue(key_name, value)`**
 
 Sets the value of `key_name` to `value`.  May be **boolean**, **string**, or **number**.
 
@@ -184,21 +184,21 @@ ___
 Binding Directions
 --
 
-`AppletSettings.BindingDirection.SYNC_ONCE`
-`DeskletSettings.BindingDirection.SYNC_ONCE`
+**`AppletSettings.BindingDirection.SYNC_ONCE`**
+**`DeskletSettings.BindingDirection.SYNC_ONCE`**
 
 *  Only set the property this one time, no permanent binding is set up.  This is useful if you have a setting you wish to read at startup only, but allow it to be changed (by the user or otherwise) during runtime, and those changes not stored.
 
 ___
 
-`AppletSettings.BindingDirection.ONE_WAY`
-`DeskletSettings.BindingDirection.ONE_WAY`
+**`AppletSettings.BindingDirection.ONE_WAY`**
+**`DeskletSettings.BindingDirection.ONE_WAY`**
 
 *  Set the property at binding time, and automatically update the property and execute the callback when the setting file changes.  This is probably the most common mode.
 
 ___
 
-`AppletSettings.BindingDirection.BIDIRECTIONAL`
-`DeskletSettings.BindingDirection.BIDIRECTIONAL`
+**`AppletSettings.BindingDirection.BIDIRECTIONAL`**
+**`DeskletSettings.BindingDirection.BIDIRECTIONAL`**
 
 *  Same behavior as `BindingDirection.ONE_WAY`, but also allows the applet to update the settings file simply by changing the value of the property.
