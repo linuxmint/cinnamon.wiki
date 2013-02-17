@@ -8,21 +8,21 @@ Widget Types and required fields
 * default
 * description
 
-A simple checkbox that controls a **`boolean`** type value
+A simple checkbox that controls a **boolean** type value
 ___
 ###entry
 * type
 * default
 * description
 
-A text entry field that stores a **`string`**
+A text entry field that stores a **string**
 ___
 ###colorchooser
 * type
 * default
 * description
 
-A Color button that lets you choose a RGBA color code as a **`string`**
+A Color button that lets you choose a RGBA color code as a **string**
 ___
 ###radiogroup
 * type
@@ -30,7 +30,7 @@ ___
 * description
 * options
 
-A group of radio buttons whose description and values are defined by `options` in `description:value` pairs.  Values may be **`string`** or **`number`**.  One option entry may also have a value of *`custom`*, and a text entry will be provided next to that option, to allow entering a custom value.
+A group of radio buttons whose description and values are defined by `options` in `description:value` pairs.  Values may be **string** or **number**.  One option entry may also have a value of *`custom`*, and a text entry will be provided next to that option, to allow entering a custom value.
 ___
 ###filechooser
 * type
@@ -39,7 +39,7 @@ ___
 * select-dir  (*optional*)
 * allow-none  (*optional*)
 
-Opens a file picker dialog to allow you to choose a filename.  If `select-dir` is `true`, it will only allow directories to be selected.  If `allow-none` is `true`, A checkbox is added, that allows you to *unset* the chosen file.  Stores as a **`string`**.
+Opens a file picker dialog to allow you to choose a filename.  If `select-dir` is `true`, it will only allow directories to be selected.  If `allow-none` is `true`, A checkbox is added, that allows you to *unset* the chosen file.  Stores as a **string**.
 ___
 ###iconfilechooser
 * type
@@ -112,12 +112,14 @@ Binding Directions
 
 *  Only set the property this one time, no permanent binding is set up.  This is useful if you have a setting you wish to read at startup only, but allow it to be changed (by the user or otherwise) during runtime, and those changes not stored.
 ___
+
 `AppletSettings.BindingDirection.ONE_WAY`
 `DeskletSettings.BindingDirection.ONE_WAY`
 
 *  Set the property at binding time, and automatically update the property and execute the callback when the setting file changes.  This is probably the most common mode.
 ___
-    AppletSettings.BindingDirection.BIDIRECTIONAL
-    DeskletSettings.BindingDirection.BIDIRECTIONAL
+
+`AppletSettings.BindingDirection.BIDIRECTIONAL`
+`DeskletSettings.BindingDirection.BIDIRECTIONAL`
 
 *  Same behavior as `BindingDirection.ONE_WAY`, but also allows the applet to update the settings file simply by changing the value of the property.
