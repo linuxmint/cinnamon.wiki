@@ -110,8 +110,23 @@ ___
 
 * `indent: true`   -   Indent the widget by one tab stop, to help with organizing your layout
 * `dependency : <key>` - where *key* is the name of a **checkbox** setting.  If that checkbox setting is un-checked, this setting will be made insensitive (greyed out).
+
 ___
 
+AppletSettings/DeskletSettings provider public methods
+--
+
+`boolean   bindBoolean(sync_type, key_name, applet_var, applet_callback, user_data)`
+
+* `sync_type`: BindingDirection
+* `key_name`: **string** of JSON key name
+* `applet_var`: **string** of applet property
+* `applet_callback`: applet callback method (i.e. this.on_settings_changed)
+* `user_data` : extra data to be sent to callback method (optional)
+
+Returns:  Whether the binding was successful
+
+___
 
 Binding Directions
 --
