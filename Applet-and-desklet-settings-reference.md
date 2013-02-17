@@ -127,6 +127,8 @@ Binds a **boolean**-type setting to the applet_var property
 * `user_data` : extra data to be sent to callback method (optional)
 *  Returns:  Whether the binding was successful
 
+___
+
 `boolean   bindString(sync_type, key_name, applet_var, applet_callback, user_data)`
 
 Binds a **string**-type setting to the applet_var property
@@ -137,6 +139,8 @@ Binds a **string**-type setting to the applet_var property
 * `applet_callback`: applet callback method (i.e. this.on_settings_changed)
 * `user_data` : extra data to be sent to callback method (optional)
 *  Returns:  Whether the binding was successful
+
+___
 
 `boolean   bindNumber(sync_type, key_name, applet_var, applet_callback, user_data)`
 
@@ -149,11 +153,15 @@ Binds a **number**-type setting to the applet_var property
 * `user_data` : extra data to be sent to callback method (optional)
 *  Returns:  Whether the binding was successful
 
+___
+
 `getValue(key_name)`
 
 Returns the currently stored value of the key `key_name`.  May be **boolean**, **string**, or **number**.
 
 * `key_name` : The key name to fetch the value for
+
+___
 
 `setValue(key_name, value)`
 
@@ -162,9 +170,14 @@ Sets the value of `key_name` to `value`.  May be **boolean**, **string**, or **n
 * `key_name` : The key name to set the value for
 * `value` : The new value
 
+___
 
+AppletSettings/DeskletSettings Signals
+--
 
+**`settings-changed`**
 
+Signals when the underlying config file has changed and the in-memory values have been updated
 
 ___
 
