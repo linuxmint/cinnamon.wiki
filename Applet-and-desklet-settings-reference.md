@@ -118,13 +118,53 @@ AppletSettings/DeskletSettings provider public methods
 
 `boolean   bindBoolean(sync_type, key_name, applet_var, applet_callback, user_data)`
 
+Binds a **boolean**-type setting to the applet_var property
+
 * `sync_type`: BindingDirection
 * `key_name`: **string** of JSON key name
 * `applet_var`: **string** of applet property
 * `applet_callback`: applet callback method (i.e. this.on_settings_changed)
 * `user_data` : extra data to be sent to callback method (optional)
+*  Returns:  Whether the binding was successful
 
-Returns:  Whether the binding was successful
+`boolean   bindString(sync_type, key_name, applet_var, applet_callback, user_data)`
+
+Binds a **string**-type setting to the applet_var property
+
+* `sync_type`: BindingDirection
+* `key_name`: **string** of JSON key name
+* `applet_var`: **string** of applet property
+* `applet_callback`: applet callback method (i.e. this.on_settings_changed)
+* `user_data` : extra data to be sent to callback method (optional)
+*  Returns:  Whether the binding was successful
+
+`boolean   bindNumber(sync_type, key_name, applet_var, applet_callback, user_data)`
+
+Binds a **number**-type setting to the applet_var property
+
+* `sync_type`: BindingDirection
+* `key_name`: **string** of JSON key name
+* `applet_var`: **string** of applet property
+* `applet_callback`: applet callback method (i.e. this.on_settings_changed)
+* `user_data` : extra data to be sent to callback method (optional)
+*  Returns:  Whether the binding was successful
+
+`getValue(key_name)`
+
+Returns the currently stored value of the key `key_name`.  May be **boolean**, **string**, or **number**.
+
+* `key_name` : The key name to fetch the value for
+
+`setValue(key_name, value)`
+
+Sets the value of `key_name` to `value`.  May be **boolean**, **string**, or **number**.
+
+* `key_name` : The key name to set the value for
+* `value` : The new value
+
+
+
+
 
 ___
 
