@@ -1,5 +1,8 @@
 Applet and Desklet Settings
 ==
+
+[Jump to reference](Applet and Desklet Settings Reference)
+
 ---
 Introduction
 -
