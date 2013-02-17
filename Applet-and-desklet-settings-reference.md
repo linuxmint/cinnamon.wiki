@@ -1,6 +1,9 @@
 Applet and Desklet Settings Reference
 ==
 ---
+[Jump to overview](Applet-and-Desklet-Settings)
+
+
 Widget Types and required fields
 -
 ###checkbox    
