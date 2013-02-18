@@ -1,34 +1,35 @@
-Applet and Desklet Settings
+Applet, Desklet and Extension Settings
 ==
 
-[Jump to reference](Applet and Desklet Settings Reference)
+[Jump to reference](Applet, Desklet and Extension Settings Reference)
 
 ---
 Introduction
 -
-This document is intended to serve as a guide and reference to the new Cinnamon applet and desklet settings API, new for Cinnamon 1.8.  The goal of this API was to provide for an easy to implement and use storage system for applet and desklet settings.
+This document is intended to serve as a guide and reference to the new Cinnamon applet, desklet, and extension settings API, new for Cinnamon 1.8.  The goal of this API was to provide for an easy to implement and use storage system for settings.
 
 We will start with a broad overview of the system, and then work our way into the details.
 
+####Note: Throughout this document, for simplicity's sake, we will refer to just applets.  The API is virtually identical for Desklets and Extensions.  Differences will be noted where appropriate.
 ---
 Overview
 -
-In a nutshell, your applet or desklet will provide a JSON file that defines various setting types and their details, including a key identifier, description, default value, minimum and maximums (in the case of numeric types,) and other options pertinent to each type of setting.
+In a nutshell, your applet will provide a JSON file that defines various setting types and their details, including a key identifier, description, default value, minimum and maximums (in the case of numeric types,) and other options pertinent to each type of setting.
 
-When your applet is added to the panel (or desklet added to the desktop,) you instantiate a settings provider, which looks for this file, parses it, applies default values, and saves an 'instance' copy to work with.
+When your applet is added to the panel, you instantiate a settings provider, which looks for this file, parses it, applies default values, and saves an 'instance' copy to work with.
 
-Once that setting provider is initialized, your applet can then bind properties to the various setting keys from that file, and use them to set up how your applet will look, feel, and operate.  There varying degrees of binding available, depending on how you want your applet to control or be controlled by these settings.
+Once that setting provider is initialized, your applet can then bind properties to the various setting keys from that file, and use them to set up how your applet will look, feel, and operate.  There are a few types of bindings available, depending on how you want your applet to control or be controlled by these settings.
 
-That is the 'live,' applet and desklet side of the picture.
+That is the 'live,' applet side of the picture.
 
-The other side of this, is that same JSON file you created for your applet or desklet is also used by Cinnamon Settings (or System Settings as it will be known in 1.8,) to automatically generate a configuration panel to adjust all these settings.  There are a number of formatting options, as well as the capability for some settings to be 'dependent' on another setting - allowing you to deactivate or 'grey out' settings that cannot be used in certain situations.  Changes made to this panel are saved immediately, and can be handled by the applet via callbacks that you defined in your applet.
+The other side of this, is that same JSON file you created for your applet is also used by Cinnamon Settings (or System Settings as it will be known in 1.8,) to automatically generate a configuration panel to adjust all these settings.  There are a number of formatting options, as well as the capability for some settings to be 'dependent' on another setting - allowing you to deactivate or 'grey out' settings that cannot be used in certain situations.  Changes made to this panel are saved immediately, and can be handled by the applet via callbacks that you defined in your applet.
 
 ---
 Starting Out
 -
 ###The settings-schema.json file
 
-Here's a basic example of a settings-schema.json file, that can define settings for your applet or desklet:
+Here's a basic example of a settings-schema.json file, that can define settings for your applet:
 
     {
      "width": {
@@ -41,7 +42,7 @@ Here's a basic example of a settings-schema.json file, that can define settings 
      }
     }
 
-The most important item here to start is the key: `"width"`.  This is what your applet or desklet is going to specify when binding a property to the setting provider.  Within the `width` node are the various details specific to that key, and differ depending on what type of setting you'll be using.
+The most important item here to start is the key: `"width"`.  This is what your applet is going to specify when binding a property to the setting provider.  Within the `width` node are the various details specific to that key, and differ depending on what type of setting you'll be using.
 
 In this case:
 
@@ -56,18 +57,16 @@ The JSON file must be 'valid' - it must pass any structure tests, not have extra
 
 So now we've got a settings-schema file.  It goes in your applet directory, alongside the metadata.json, applet.js, and any other files you have.
 
-###Initializing your settings provider and binding settings in your applet or desklet
+###Initializing your settings provider and binding settings in your applet
 
 ####Preparing your applet:
-The first thing you need to do is add AppletSettings (or DeskletSettings) to your 'imports' at the top of your applet:
+The first thing you need to do is add AppletSettings **(or DeskletSettings or ExtensionSettings)** to your 'imports' at the top of your applet:
 
-`const AppletSettings = imports.ui.appletSettings`
+**`const AppletSettings = imports.ui.appletSettings`**
 
-or
+**`const DeskletSettings = imports.ui.deskletSettings`**
 
-`const DeskletSettings = imports.ui.deskletSettings`
-
-For the record, deskletSettings is simply a wrapper for appletSettings.  You can use the applet one in a desklet, or vise versa.  This is just for consistency's sake.
+**`const ExtensionSettings = imports.ui.extensionSettings`**
 
 You'll also need to ensure that you're passing along the `instanceId` of the applet from the `main()` function:
 
@@ -90,7 +89,7 @@ and
     ....
     ....
 
-* Note: Desklets only need to pass `metadata` and `instanceId` through this chain.
+* Note: Desklets only need to pass `metadata` and `instanceId` through this chain, and extensions have no need of any of this.
 
 ####Initializing the settings provider:
 Now, to actually initialize your settings provider, usually somewhere in the `_init` method of `MyApplet`, you'll put something like this:
@@ -121,11 +120,10 @@ That's basically it - your property, `this.width`, is now managed by the setting
 
 ####Editing your configuration:
 
-Once you've activated your applet or desklet, you can then go in to Cinnamon Settings, Applets or Desklets, and the option to Configure will be displayed when you select it.
+Once you've activated your applet, you can then go in to Cinnamon Settings, Applets, and the option to Configure will be displayed when you select it.
 
 For our sample, we'd see:
 
 ![example1](https://dl.dropbox.com/u/8201170/screenshot-area-2013-02-16-210855.png)
 
 This has been automatically generated by our JSON file.  If we adjust the scale, the JSON config file is rewritten, the settings provider for our applet notices, and reloads the new value into the applet's `this.width` property, and `this.on_settings_changed()` is called.
-
