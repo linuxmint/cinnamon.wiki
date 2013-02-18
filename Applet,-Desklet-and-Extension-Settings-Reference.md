@@ -89,6 +89,12 @@ ___
 
 Provides a scale widget to allow you to pick a **number** value between min and max, by step amount.  Integer or floating point numbers can be used.  For floating point, all values must have leading 0's.
 ___
+###generic
+* type : should be "generic"
+* default : default value
+
+A generic storage object for any type of value.  This is generally intended for internal settings that won't be adjusted by the user.  For example, a history, or most recent command.  There is no corresponding widget for it in Cinnamon Settings.
+___
 ###header
 * type : should be "header"
 * description : String to display as a bold header
@@ -219,3 +225,16 @@ ___
 `ExtensionSettings.BindingDirection.BIDIRECTIONAL`**
 
 *  Same behavior as `BindingDirection.ONE_WAY`, but also allows the applet to update the settings file simply by changing the value of the property.
+___
+
+Additional Options in metadata.json
+--
+
+**`hide-configuration`**
+
+* Hides the configure button in Cinnamon Settings.  Set to *`true`* if you are using only *`generic`*-type settings that should be hidden from the user.  This is not a mandatory key.  Omitting it will allow the configuration button to hide or display depending on whether you are utilizing the settings API or not.
+
+**`external-configuration-app`**
+
+* Allows you to define an external settings app to use instead of the built-in settings GUI.  This should be a *string* with the name of your executable settings app (path relative to the applet's install directory.)  Note, this key can be overridden by the **`hide-configuration`** key.  This is not a mandatory key.  Omitting it will allow the configuration button to hide or display depending on whether you are utilizing the settings API or not.
+
