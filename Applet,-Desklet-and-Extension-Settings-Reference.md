@@ -116,6 +116,17 @@ ___
 
 ___
 
+AppletSettings/DeskletSettings/ExtensionSettings Constructors
+--
+
+**`new AppletSettings.AppletSettings(this, "settings-example@cinnamon.org", instanceId);`**
+
+**`new DeskletSettings.DeskletSettings(this, "settings-example@cinnamon.org", instanceId);`**
+
+**`new ExtensionSettings.ExtensionSettings(this, "settings-example@cinnamon.org");`**
+
+___
+
 AppletSettings/DeskletSettings/ExtensionSettings provider public methods
 --
 
