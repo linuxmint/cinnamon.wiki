@@ -112,7 +112,7 @@ ___
 ###These fields can be added to any widget:
 
 * `indent: true`   -   Indent the widget by one tab stop, to help with organizing your layout
-* `dependency : <key>` - where *key* is the name of a **checkbox** setting.  If that checkbox setting is un-checked, this setting will be made insensitive (greyed out).
+* `dependency : <key>` - where *key* is the name of a **checkbox** setting.  If that checkbox setting is un-checked, this setting will be made insensitive (greyed out).  **NOTE:** The checkbox must occur **before** the setting that depends on it.
 
 ___
 
