@@ -232,7 +232,7 @@ Additional Options in metadata.json
 
 **`hide-configuration`**
 
-* Hides the configure button in Cinnamon Settings.  Set to *`true`* if you are using only *`generic`*-type settings that should be hidden from the user.  This is not a mandatory key.  Omitting it will allow the configuration button to hide or display depending on whether you are utilizing the settings API or not.
+* Hides the configure button in Cinnamon Settings.  Set to **true** if you are using only **generic**-type settings that should be hidden from the user.  This is not a mandatory key.  Omitting it will allow the configuration button to hide or display depending on whether you are utilizing the settings API or not.
 
 **`external-configuration-app`**
 
