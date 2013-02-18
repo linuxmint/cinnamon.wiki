@@ -1,7 +1,7 @@
-Applet and Desklet Settings Reference
+Applet, Desklet and Extension Settings Reference
 ==
 ---
-[Jump to overview](Applet-and-Desklet-Settings)
+[Jump to overview](Applet,-Desklet-and-Extension-Settings)
 
 
 Widget Types and required fields
@@ -116,7 +116,7 @@ ___
 
 ___
 
-AppletSettings/DeskletSettings provider public methods
+AppletSettings/DeskletSettings/ExtensionSettings provider public methods
 --
 
 **`boolean   bindBoolean(sync_type, key_name, applet_var, applet_callback, user_data)`**
@@ -175,7 +175,7 @@ Sets the value of `key_name` to `value`.  May be **boolean**, **string**, or **n
 
 ___
 
-AppletSettings/DeskletSettings Signals
+AppletSettings/DeskletSettings/ExtensionSettings Signals
 --
 
 **`settings-changed`**
@@ -188,20 +188,23 @@ Binding Directions
 --
 
 **`AppletSettings.BindingDirection.SYNC_ONCE`
-`DeskletSettings.BindingDirection.SYNC_ONCE`**
+`DeskletSettings.BindingDirection.SYNC_ONCE`
+`ExtensionSettings.BindingDirection.SYNC_ONCE`**
 
 *  Only set the property this one time, no permanent binding is set up.  This is useful if you have a setting you wish to read at startup only, but allow it to be changed (by the user or otherwise) during runtime, and those changes not stored.
 
 ___
 
 **`AppletSettings.BindingDirection.ONE_WAY`
-`DeskletSettings.BindingDirection.ONE_WAY`**
+`DeskletSettings.BindingDirection.ONE_WAY`
+`ExtensionSettings.BindingDirection.ONE_WAY`**
 
 *  Set the property at binding time, and automatically update the property and execute the callback when the setting file changes.  This is probably the most common mode.
 
 ___
 
 **`AppletSettings.BindingDirection.BIDIRECTIONAL`
-`DeskletSettings.BindingDirection.BIDIRECTIONAL`**
+`DeskletSettings.BindingDirection.BIDIRECTIONAL`
+`ExtensionSettings.BindingDirection.BIDIRECTIONAL`**
 
 *  Same behavior as `BindingDirection.ONE_WAY`, but also allows the applet to update the settings file simply by changing the value of the property.
