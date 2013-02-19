@@ -66,7 +66,7 @@ ___
 * description : String describing the setting
 * options : node of desc:val pair options, where desc is the displayed option name, val is the stored value
 
-Provides a dropdown list from which you can select from `description:value` pairs defined by `options`.  The values can be **string** or **number**.
+Provides a dropdown list from which you can select from `description:value` pairs defined by `options`.  The values can be **string**, **number**, or **boolean**.
 ___
 ###spinbutton
 * type : should be "spinbutton"
@@ -119,18 +119,18 @@ ___
 
 * `indent: true`   -   Indent the widget by one tab stop, to help with organizing your layout
 * `dependency : <key>` - where *key* is the name of a **checkbox** setting.  If that checkbox setting is un-checked, this setting will be made insensitive (greyed out).  **NOTE:** The checkbox must occur **before** the setting that depends on it.
-* `tooltip` - Add a popup tooltip to the widget, to explain its usage, for example.
+* `tooltip` : **string** - Adds a popup tooltip to the widget
 
 ___
 
 AppletSettings/DeskletSettings/ExtensionSettings Constructors
 --
 
-**`new AppletSettings.AppletSettings(this, "settings-example@cinnamon.org", instanceId);`**
+**`new Settings.AppletSettings(this, "settings-example@cinnamon.org", instanceId);`**
 
-**`new DeskletSettings.DeskletSettings(this, "settings-example@cinnamon.org", instanceId);`**
+**`new Settings.DeskletSettings(this, "settings-example@cinnamon.org", instanceId);`**
 
-**`new ExtensionSettings.ExtensionSettings(this, "settings-example@cinnamon.org");`**
+**`new Settings.ExtensionSettings(this, "settings-example@cinnamon.org");`**
 
 ___
 
@@ -174,32 +174,30 @@ AppletSettings/DeskletSettings/ExtensionSettings Signals
 
 Signals when the underlying config file has changed and the in-memory values have been updated
 
+**`changed::<key>`**
+
+Signals when <key> has changed in the configuration file.  Use this in conjunction with `getValue` if you want to handle your own updating in a more traditional way (like gsettings)
+
 ___
 
 Binding Directions
 --
 
-**`AppletSettings.BindingDirection.SYNC_ONCE`
-`DeskletSettings.BindingDirection.SYNC_ONCE`
-`ExtensionSettings.BindingDirection.SYNC_ONCE`**
-
-*  Only set the property this one time, no permanent binding is set up.  This is useful if you have a setting you wish to read at startup only, but allow it to be changed (by the user or otherwise) during runtime, and those changes not stored.
-
-___
-
-**`AppletSettings.BindingDirection.ONE_WAY`
-`DeskletSettings.BindingDirection.ONE_WAY`
-`ExtensionSettings.BindingDirection.ONE_WAY`**
+**`Settings.BindingDirection.IN`**
 
 *  Set the property at binding time, and automatically update the property and execute the callback when the setting file changes.  This is probably the most common mode.
 
 ___
 
-**`AppletSettings.BindingDirection.BIDIRECTIONAL`
-`DeskletSettings.BindingDirection.BIDIRECTIONAL`
-`ExtensionSettings.BindingDirection.BIDIRECTIONAL`**
+**`Settings.BindingDirection.OUT`**
 
-*  Same behavior as `BindingDirection.ONE_WAY`, but also allows the applet to update the settings file simply by changing the value of the property.
+*  Set the property at binding time, and automatically update the setting file when the property changes.  The callback can be omitted when using this mode, as it will not be used.
+
+___
+
+**`Settings.BindingDirection.BIDIRECTIONAL`**
+
+*  Combines the effects of .IN and .OUT
 
 ___
 
@@ -213,4 +211,3 @@ Additional Options in metadata.json
 **`external-configuration-app`**
 
 * Allows you to define an external settings app to use instead of the built-in settings GUI.  This should be a *string* with the name of your executable settings app (path relative to the applet's install directory.)  Note, this key can be overridden by the **`hide-configuration`** key.  This is not a mandatory key.  Omitting it will allow the configuration button to hide or display depending on whether you are utilizing the settings API or not.
-
