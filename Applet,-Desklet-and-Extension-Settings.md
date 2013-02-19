@@ -102,14 +102,14 @@ The UUID there can be just hardcoded, or can be drawn from the metadata (metadat
 
 Since we only have one setting in our example, this will be very simple:
 
-    this.settings.bindNumber(AppletSettings.BindingDirection.ONE_WAY,
+    this.settings.bindProperty(AppletSettings.BindingDirection.ONE_WAY,
                              "width",
                              "width",
                              this.on_settings_changed,
                              null);
 To explain:
 
-*  `.bindNumber`: tells the settings provider you intend to deal with a numerical setting type (a spinbutton, scale, or combo box with numeric values for instance.)  There are also binders for strings and boolean types.
+*  `.bindProperty`: tells the settings provider to set up a new binding between the supplied setting name and applet property.
 * `AppletSettings.BindingDirection.ONE_WAY`: This tells the setting provider that you want your applet property to be updated by changes in the configuration file.  Other flags exist to provide two-way communication, as well as a single one-time sync of setting and property.  More on those later.
 * `"width"`: This is the key value you defined in your settings-schema.json file that you want to match up with.
 * `"width"`: This is the name of the property you want to store the value in your applet.  You'll refer to it traditionally as `this.width` from here on out in the applet code.
