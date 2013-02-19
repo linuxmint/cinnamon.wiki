@@ -60,13 +60,9 @@ So now we've got a settings-schema file.  It goes in your applet directory, alon
 ###Initializing your settings provider and binding settings in your applet
 
 ####Preparing your applet:
-The first thing you need to do is add AppletSettings **(or DeskletSettings or ExtensionSettings)** to your 'imports' at the top of your applet:
+The first thing you need to do is add Settings to your 'imports' at the top of your applet:
 
-**`const AppletSettings = imports.ui.appletSettings`**
-
-**`const DeskletSettings = imports.ui.deskletSettings`**
-
-**`const ExtensionSettings = imports.ui.extensionSettings`**
+**`const Settings = imports.ui.settings`**
 
 You'll also need to ensure that you're passing along the `instanceId` of the applet from the `main()` function:
 
@@ -94,23 +90,23 @@ and
 ####Initializing the settings provider:
 Now, to actually initialize your settings provider, usually somewhere in the `_init` method of `MyApplet`, you'll put something like this:
 
-    this.settings = new AppletSettings.AppletSettings(this, "settings-example@cinnamon.org", instanceId);
+    this.settings = new Settings.AppletSettings(this, "settings-example@cinnamon.org", instanceId);
 
-The UUID there can be just hardcoded, or can be drawn from the metadata (metadata['uuid'],) whichever you prefer.
+The UUID there can be just hardcoded, or can be drawn from the metadata (metadata['uuid'],) whichever you prefer.  You can also leave off the instanceId if you haven't defined your applet as multiple-instance capable.
 
 ####Binding your settings:
 
 Since we only have one setting in our example, this will be very simple:
 
-    this.settings.bindProperty(AppletSettings.BindingDirection.ONE_WAY,
+    this.settings.bindProperty(Settings.BindingDirection.IN,
                              "width",
                              "width",
                              this.on_settings_changed,
                              null);
 To explain:
 
-*  `.bindProperty`: tells the settings provider to set up a new binding between the supplied setting name and applet property.
-* `AppletSettings.BindingDirection.ONE_WAY`: This tells the setting provider that you want your applet property to be updated by changes in the configuration file.  Other flags exist to provide two-way communication, as well as a single one-time sync of setting and property.  More on those later.
+*  `.bindProperty`: tells the settings provider you want to bind one of your settings keys to an applet property.
+* `Settings.BindingDirection.IN`: This tells the setting provider that you want your applet property to be updated by changes in the configuration file.  Other flags exist to provide the opposite direction, as well as bidirectional updating.  More on those later.
 * `"width"`: This is the key value you defined in your settings-schema.json file that you want to match up with.
 * `"width"`: This is the name of the property you want to store the value in your applet.  You'll refer to it traditionally as `this.width` from here on out in the applet code.
 * `this.on_settings_changed`: This is the method you want called when the setting value changes.  *NOTE: The property (`this.width`) already contains the new value when this method is called.  All you have to do is act on it.*
