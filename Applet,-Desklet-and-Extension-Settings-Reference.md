@@ -182,7 +182,7 @@ Signals when <key> has changed in the configuration file.  Use this in conjuncti
 
 Callback function:
 
-    **on_setting_changed: function(setting_provider, oldval, newval)**
+**`on_setting_changed: function(setting_provider, oldval, newval)`**
 
 * `setting_provider`: The settings object (discard)
 * `oldval`: The original value
