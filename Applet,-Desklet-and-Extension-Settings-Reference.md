@@ -174,10 +174,19 @@ AppletSettings/DeskletSettings/ExtensionSettings Signals
 
 Signals when the underlying config file has changed and the in-memory values have been updated
 
+___
+
 **`changed::<key>`**
 
-Signals when <key> has changed in the configuration file.  Use this in conjunction with `getValue` if you want to handle your own updating in a more traditional way (like gsettings)
+Signals when <key> has changed in the configuration file.  Use this in conjunction with `getValue` if you want to handle your own updating in a more traditional way (like gsettings).
 
+Callback function:
+
+    **on_setting_changed: function(setting_provider, oldval, newval)**
+
+* `setting_provider`: The settings object (discard)
+* `oldval`: The original value
+* `newval`: The updated value
 ___
 
 Binding Directions
