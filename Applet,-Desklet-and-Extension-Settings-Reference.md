@@ -119,7 +119,7 @@ ___
 
 * `indent: true`   -   Indent the widget by one tab stop, to help with organizing your layout
 * `dependency : <key>` - where *key* is the name of a **checkbox** setting.  If that checkbox setting is un-checked, this setting will be made insensitive (greyed out).  **NOTE:** The checkbox must occur **before** the setting that depends on it.
-
+* `tooltip` - Add a popup tooltip to the widget, to explain its usage, for example.
 ___
 
 AppletSettings/DeskletSettings/ExtensionSettings Constructors
@@ -136,22 +136,9 @@ ___
 AppletSettings/DeskletSettings/ExtensionSettings provider public methods
 --
 
-**`boolean   bindBoolean(sync_type, key_name, applet_var, applet_callback, user_data)`**
+**`boolean   bindProperty(sync_type, key_name, applet_var, applet_callback, user_data)`**
 
-Binds a **boolean**-type setting to the applet_var property
-
-* `sync_type`: BindingDirection
-* `key_name`: **string** of JSON key name
-* `applet_var`: **string** of applet property
-* `applet_callback`: applet callback method (i.e. this.on_settings_changed)
-* `user_data` : extra data to be sent to callback method (optional)
-*  Returns:  Whether the binding was successful
-
-___
-
-**`boolean   bindString(sync_type, key_name, applet_var, applet_callback, user_data)`**
-
-Binds a **string**-type setting to the applet_var property
+Binds a setting to the applet_var property
 
 * `sync_type`: BindingDirection
 * `key_name`: **string** of JSON key name
@@ -159,20 +146,6 @@ Binds a **string**-type setting to the applet_var property
 * `applet_callback`: applet callback method (i.e. this.on_settings_changed)
 * `user_data` : extra data to be sent to callback method (optional)
 *  Returns:  Whether the binding was successful
-
-___
-
-**`boolean   bindNumber(sync_type, key_name, applet_var, applet_callback, user_data)`**
-
-Binds a **number**-type setting to the applet_var property
-
-* `sync_type`: BindingDirection
-* `key_name`: **string** of JSON key name
-* `applet_var`: **string** of applet property
-* `applet_callback`: applet callback method (i.e. this.on_settings_changed)
-* `user_data` : extra data to be sent to callback method (optional)
-*  Returns:  Whether the binding was successful
-
 ___
 
 **`getValue(key_name)`**
