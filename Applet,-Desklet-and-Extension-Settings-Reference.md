@@ -120,6 +120,7 @@ ___
 * `indent: true`   -   Indent the widget by one tab stop, to help with organizing your layout
 * `dependency : <key>` - where *key* is the name of a **checkbox** setting.  If that checkbox setting is un-checked, this setting will be made insensitive (greyed out).  **NOTE:** The checkbox must occur **before** the setting that depends on it.
 * `tooltip` - Add a popup tooltip to the widget, to explain its usage, for example.
+
 ___
 
 AppletSettings/DeskletSettings/ExtensionSettings Constructors
@@ -146,6 +147,7 @@ Binds a setting to the applet_var property
 * `applet_callback`: applet callback method (i.e. this.on_settings_changed)
 * `user_data` : extra data to be sent to callback method (optional)
 *  Returns:  Whether the binding was successful
+
 ___
 
 **`getValue(key_name)`**
@@ -198,6 +200,7 @@ ___
 `ExtensionSettings.BindingDirection.BIDIRECTIONAL`**
 
 *  Same behavior as `BindingDirection.ONE_WAY`, but also allows the applet to update the settings file simply by changing the value of the property.
+
 ___
 
 Additional Options in metadata.json
