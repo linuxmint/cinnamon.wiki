@@ -187,6 +187,7 @@ Callback function:
 * `setting_provider`: The settings object (discard)
 * `oldval`: The original value
 * `newval`: The updated value
+
 ___
 
 Binding Directions
