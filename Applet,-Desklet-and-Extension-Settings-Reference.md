@@ -49,9 +49,8 @@ ___
 * description : String describing the setting
 * default : Default filename to use
 * select-dir  (*optional*) - true or false, or leave off entirely.  Forces directory selection.
-* allow-none  (*optional*) - true or false, or leave off entirely.  Allows no file to be selected
 
-Opens a file picker dialog to allow you to choose a filename.  If `select-dir` is `true`, it will only allow directories to be selected.  If `allow-none` is `true`, A checkbox is added, that allows you to *unset* the chosen file.  Stores as a **string**.
+Opens a file picker dialog to allow you to choose a filename.  If `select-dir` is `true`, it will only allow directories to be selected.  Stores as a **string**.
 ___
 ###iconfilechooser
 * type : should be "iconfilechooser"
