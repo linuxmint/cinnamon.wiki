@@ -37,7 +37,7 @@ A group of radio buttons whose description and values are defined by `options` i
 
 options might be:
 
-    options : {
+    "options" : {
         "Option 1" : "this value",
         "Option 2" : "that value",
         "Option 3" : "other value"
