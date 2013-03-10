@@ -88,11 +88,18 @@ and
 * Note: Desklets only need to pass `metadata` and `instanceId` through this chain, and extensions have no need of any of this.
 
 ####Initializing the settings provider:
-Now, to actually initialize your settings provider, usually somewhere in the `_init` method of `MyApplet`, you'll put something like this:
+Now, to actually initialize your settings provider, usually somewhere in the `_init` method of `MyApplet`, you'll put something like this, which will use your applet's own instance variables:
 
-    this.settings = new Settings.AppletSettings(this, "settings-example@cinnamon.org", instanceId);
+````
+this.settings = new Settings.AppletSettings(this, "settings-example@cinnamon.org", instanceId);
+````
+If you prefer to have your preferences in a separate object, you can do like this, and the object will be populated with your settings variables:
+````
+this._preferences = {};
+this.settings = new Settings.AppletSettings(this._preferences, "settings-example@cinnamon.org", instanceId);
+````
 
-The UUID there can be just hardcoded, or can be drawn from the metadata (metadata['uuid'],) whichever you prefer.  You can also leave off the instanceId if you haven't defined your applet as multiple-instance capable.
+In other words, the object reference you pass in can be any object. The UUID there can be just hardcoded, or can be drawn from the metadata (metadata['uuid'],) whichever you prefer.  You can also leave off the instanceId if you haven't defined your applet as multiple-instance capable.
 
 ####Binding your settings:
 
@@ -112,7 +119,7 @@ To explain:
 * `this.on_settings_changed`: This is the method you want called when the setting value changes.  *NOTE: The property (`this.width`) already contains the new value when this method is called.  All you have to do is act on it.*
 * `null`: this is optional - it can be left off entirely, or used to pass any extra object to the callback if desired.
 
-That's basically it - your property, `this.width`, is now managed by the setting provider, and will be automatically updated when the configuration changes, and your callback method automatically called so you can deal with the change.
+That's basically it - your property, `this.width`, or `this._preferences.width`, is now managed by the setting provider, and will be automatically updated when the configuration changes, and your callback method automatically called so you can deal with the change.
 
 ####Editing your configuration:
 
