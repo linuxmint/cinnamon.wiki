@@ -23,10 +23,10 @@ ____________________________________
 
 ####In a terminal:
 
-    apt update
-    apt install dpkg-dev
-    apt build-dep muffin
-    apt build-dep cinnamon
+    apt-get update
+    apt-get install dpkg-dev
+    apt-get build-dep muffin
+    apt-get build-dep cinnamon
 
 ____________________________________
 ### Get the latest git code for muffin and cinnamon
