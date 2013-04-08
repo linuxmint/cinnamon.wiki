@@ -220,3 +220,8 @@ Additional Options in metadata.json
 **`external-configuration-app`**
 
 * Allows you to define an external settings app to use instead of the built-in settings GUI.  This should be a *string* with the name of your executable settings app (path relative to the applet's install directory.)  Note, this key can be overridden by the **`hide-configuration`** key.  This is not a mandatory key.  Omitting it will allow the configuration button to hide or display depending on whether you are utilizing the settings API or not.
+
+### Command line access to configuration page in Cinnamon Settings (currently applets only)
+--
+
+`cinnamon-settings applets *uuid*`
