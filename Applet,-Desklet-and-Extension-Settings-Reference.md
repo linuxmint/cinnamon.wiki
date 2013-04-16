@@ -177,7 +177,7 @@ ___
 
 **`changed::<key>`**
 
-Signals when <key> has changed in the configuration file.  Use this in conjunction with `getValue` if you want to handle your own updating in a more traditional way (like gsettings).
+Signals when \<key\> has changed in the configuration file.  Use this in conjunction with `getValue` if you want to handle your own updating in a more traditional way (like gsettings).
 
 Callback function:
 
