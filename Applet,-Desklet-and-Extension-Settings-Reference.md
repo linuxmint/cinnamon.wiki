@@ -59,7 +59,7 @@ ___
 
 Provides a preview button and text entry field.  You can open a file dialog to pick an image-type file, or enter a registered icon name in the text field.  Stores as a **string**.
 ___
-###combobox
+###comboboxescaped code
 * type : should be "combobox"
 * default : default value to set
 * description : String describing the setting
@@ -177,7 +177,7 @@ ___
 
 **`changed::<key>`**
 
-Signals when \<key\> has changed in the configuration file.  Use this in conjunction with `getValue` if you want to handle your own updating in a more traditional way (like gsettings).
+Signals when `key` has changed in the configuration file.  Use this in conjunction with `getValue` if you want to handle your own updating in a more traditional way (like gsettings).
 
 Callback function:
 
