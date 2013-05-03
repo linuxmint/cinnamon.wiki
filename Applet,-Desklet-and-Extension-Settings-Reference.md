@@ -217,6 +217,27 @@ ___
 
 ___
 
+Using keybindings in your applet
+--
+
+### Setting up a keybinding:
+
+**`Main.keybindingManager.addHotKey(id, this.keybinding, Lang.bind(this, this.on_hotkey_triggered));`**
+
+*  `id` can be any string.  If your applet or desklet supports multiple instances, add the instance ID to this string to keep it unique from other instances.
+*  `this.keybinding` is what contains the parseable keybinding string (probably gotten via the settings API)
+*  `this.on_hotkey_triggered` is the callback method you want triggered when your hotkey is pressed
+
+___
+
+### Removing a keybinding (usually called in a cleanup method like on_applet_removed_from_panel):
+
+**`Main.keybindingManager.removeHotKey(id)`**
+
+*  `id` is the string you used when you originally defined the keybinding
+
+___
+
 Additional Options in metadata.json
 --
 
