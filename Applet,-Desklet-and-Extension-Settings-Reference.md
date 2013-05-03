@@ -27,6 +27,13 @@ ___
 
 A Color button that lets you choose a RGBA color code as a **string**
 ___
+###keybinding
+* type : should be "keybinding"
+* default : default keybinding string - i.e. "<Control>F8" or other string parseable by gtk_accelerator_parse.
+* description : String describing the setting
+
+A Color button that lets you choose a RGBA color code as a **string**
+___
 ###radiogroup
 * type : should be "radiogroup"
 * default : default value from the list of options, or it can be a custom value if `custom` is defined
