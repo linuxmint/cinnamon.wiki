@@ -66,7 +66,7 @@ ___
 
 Provides a preview button and text entry field.  You can open a file dialog to pick an image-type file, or enter a registered icon name in the text field.  Stores as a **string**.
 ___
-###comboboxescaped code
+###combobox
 * type : should be "combobox"
 * default : default value to set
 * description : String describing the setting
