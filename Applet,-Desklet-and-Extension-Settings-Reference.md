@@ -32,7 +32,7 @@ ___
 * default : default keybinding string - i.e. "<Control>F8" or other string parseable by gtk_accelerator_parse.
 * description : String describing the setting
 
-A Color button that lets you choose a RGBA color code as a **string**
+An input that allows you to select a keybinding for an action.
 ___
 ###radiogroup
 * type : should be "radiogroup"
