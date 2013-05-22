@@ -40,7 +40,7 @@ ___
 * description : String describing the setting
 * options : node of desc:val pair options, where desc is the displayed option name, val is the stored value
 
-A group of radio buttons whose description and values are defined by `options` in `description:value` pairs.  Values may be **string** or **number**.  One option entry may also have a value of *`custom`*, and a text entry will be provided next to that option, to allow entering a custom value.
+A group of radio buttons whose description and values are defined by `options` in `description:value` pairs.  Values may be **string** or **number**.  also have a value of *`custom`*, and a text entry will be provided next to that option, to allow entering a custom value.
 
 options might be:
 
@@ -76,8 +76,7 @@ Provides a dropdown list from which you can select from `description:value` pair
 ___
 ###spinbutton
 * type : should be "spinbutton"
-* default : default value to use - int or leading 0 float
-* min : minimum value
+* default : default value to use - int or leading* min : minimum value
 * max : maximum value
 * units : String describing what the number is a unit of (pixels, bytes, etc..)
 * step : adjustment amount
@@ -87,8 +86,7 @@ Provides a spin button and entry for changing setting a **number** value.  This 
 ___
 ###scale
 * type : should be "scale"
-* default : default value to use - int or leading 0 float
-* min : minimum value
+* default : default value to use - int or leading* min : minimum value
 * max : maximum value
 * step : adjustment amount
 * description : String describing the setting
@@ -123,7 +121,7 @@ ___
 
 ###These fields can be added to any widget:
 
-* `indent: true`   -   Indent the widget by one tab stop, to help with organizing your layout
+* `indent: true`   -   Indent the widget by , to help with organizing your layout
 * `dependency : <key>` - where *key* is the name of a **checkbox** setting.  If that checkbox setting is un-checked, this setting will be made insensitive (greyed out).  **NOTE:** The checkbox must occur **before** the setting that depends on it.
 * `tooltip` : **string** - Adds a popup tooltip to the widget
 
@@ -225,7 +223,7 @@ Using keybindings in your applet
 **`Main.keybindingManager.addHotKey(id, this.keybinding, Lang.bind(this, this.on_hotkey_triggered));`**
 
 *  `id` can be any string.  If your applet or desklet supports multiple instances, add the instance ID to this string to keep it unique from other instances.
-*  `this.keybinding` is what contains the parseable keybinding string (probably gotten via the settings API)
+*  `this.keybinding` is what contains the parseable keybinding string (probably gotAPI)
 *  `this.on_hotkey_triggered` is the callback method you want triggered when your hotkey is pressed
 
 ___
@@ -249,7 +247,9 @@ Additional Options in metadata.json
 
 * Allows you to define an external settings app to use instead of the built-in settings GUI.  This should be a *string* with the name of your executable settings app (path relative to the applet's install directory.)  Note, this key can be overridden by the **`hide-configuration`** key.  This is not a mandatory key.  Omitting it will allow the configuration button to hide or display depending on whether you are utilizing the settings API or not.
 
-### Command line access to configuration page in Cinnamon Settings (currently applets only)
+### Command line access to configuration page in Cinnamon Settings
 --
 
 `cinnamon-settings applets *uuid*`
+`cinnamon-settings desklets *uuid*`
+`cinnamon-settings extensions *uuid*`
