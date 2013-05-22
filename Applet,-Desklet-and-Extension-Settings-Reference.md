@@ -251,5 +251,7 @@ Additional Options in metadata.json
 --
 
 `cinnamon-settings applets *uuid*`
+
 `cinnamon-settings desklets *uuid*`
+
 `cinnamon-settings extensions *uuid*`
