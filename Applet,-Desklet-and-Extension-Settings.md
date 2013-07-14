@@ -46,7 +46,7 @@ The most important item here to start is the key: `"width"`.  This is what your 
 
 In this case:
 
-- `type`: defines what type of widget you want to use to adjust this value.  In general the names of these types will be similar to what GTK uses, but always lowercase, and single word.
+- `type`: defines what [type of widget](Applet, Desklet and Extension Settings Reference#widget-types-and-required-fields) you want to use to adjust this value.  In general the names of these types will be similar to what GTK uses, but always lowercase, and single word.
 - `default`: defines what you want your default, or starting value to be for this setting.  Since scale defines a numeric type, the default will be a numeral (no quotations).  You can use floating point, but you must have a leading 0 for floating numbers less than 1 (i.e. 0.1).
 - `min`: the lower limit for your setting.
 - `max`: the upper limit for your setting.
