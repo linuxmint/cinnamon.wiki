@@ -1,8 +1,9 @@
 ## Basic Structure
 Directory for extensions:
-$HOME/.local/share/cinnamon/extension/UUID
+    $HOME/.local/share/cinnamon/extension/UUID
 
 UUID: EXTENSION_NAME@cinnamon.org
+
 using either your name or your domain name behind the @ sign.
 
 ### Required Files:
