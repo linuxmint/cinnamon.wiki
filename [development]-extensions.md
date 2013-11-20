@@ -1,31 +1,29 @@
 ## Basic Structure
-Directory for extensions:
+UUID: EXTENSION_NAME@cinnamon.org  
+using either your name or your domain name behind the @ sign.
+
+Directory for extensions:  
+    
     $HOME/.local/share/cinnamon/extension/UUID
 
-UUID: EXTENSION_NAME@cinnamon.org
-
-using either your name or your domain name behind the @ sign.
 
 ### Required Files:
 
-**metadata.json**
-
+**metadata.json**  
   * requiredProperties: ['uuid', 'name', 'description', 'cinnamon-version'],
   * niceToHaveProperties: ['url'],
 
-**extension.js**
-
+**extension.js**  
   * requiredFunctions: ['init', 'disable', 'enable'],
 
 
 ### Optional Files:
 
-**stylesheet.css**
-
+**stylesheet.css**  
   * will be automaticly loaded
 
 
-**settings-schema.json**
+**settings-schema.json**  
   * since Cinnamon 1.8
   * https://github.com/linuxmint/Cinnamon/wiki/Applet,-Desklet-and-Extension-Settings
 
