@@ -10,3 +10,10 @@ stage	{}
 	Normal values are the default color of the theme and the font(s)
 	and font sizing info for the theme.
 
+.popup-menu-boxpointer	{}
+
+	It is used to set the attributes of the dropdown panel menu (when you 
+	right click on an item in the panel or panel).
+
+	Normal values ​​are properties of the arrow that originates in the element 
+	that has been clicked right.
