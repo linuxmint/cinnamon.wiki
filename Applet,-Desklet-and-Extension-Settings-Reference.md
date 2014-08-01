@@ -76,7 +76,8 @@ Provides a dropdown list from which you can select from `description:value` pair
 ___
 ###spinbutton
 * type : should be "spinbutton"
-* default : default value to use - int or leading* min : minimum value
+* default : default value to use - int or leading
+* min : minimum value
 * max : maximum value
 * units : String describing what the number is a unit of (pixels, bytes, etc..)
 * step : adjustment amount
