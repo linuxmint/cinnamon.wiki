@@ -87,7 +87,8 @@ Provides a spin button and entry for changing setting a **number** value.  This 
 ___
 ###scale
 * type : should be "scale"
-* default : default value to use - int or leading* min : minimum value
+* default : default value to use - int or leading
+* min : minimum value
 * max : maximum value
 * step : adjustment amount
 * description : String describing the setting
