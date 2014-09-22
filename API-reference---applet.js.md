@@ -8,9 +8,12 @@ To use the following objects create a new instance by:
 
 ## Applet (orientation, panelHeight, instance_id)
 Creates a generic applet. Use this if you want your applet to have custom content.
-    orientation - indicates whether the applet is on the top panel or the bottom (passed to main in your applet.js file)
-    panelHeight - specifies the height of the panel (passed to main in your applet.js file)
-    instance_id - the unique id associated with a specific applet instance (passed to main in your applet.js file)
+
+`orientation` - indicates whether the applet is on the top panel or the bottom (passed to main in your applet.js file)
+
+`panelHeight` - specifies the height of the panel (passed to main in your applet.js file)
+
+`instance_id` - the unique id associated with a specific applet instance (passed to main in your applet.js file)
 
 ### Public methods
 `set_applet_tooltip(text)` - sets the tooltip text to 'text'
@@ -30,9 +33,12 @@ Creates a generic applet. Use this if you want your applet to have custom conten
 ## IconApplet (orientation, panel_height, instance_id)
 Creates an applet with just an icon in the panel
 Inherits from Applet
-    orientation - indicates whether the applet is on the top panel or the bottom (passed to main in your applet.js file)
-    panelHeight - specifies the height of the panel (passed to main in your applet.js file)
-    instance_id - the unique id associated with a specific applet instance (passed to main in your applet.js file)
+
+`orientation` - indicates whether the applet is on the top panel or the bottom (passed to main in your applet.js file)
+
+`panelHeight` - specifies the height of the panel (passed to main in your applet.js file)
+
+`instance_id` - the unique id associated with a specific applet instance (passed to main in your applet.js file)
 
 ### Public methods
 `set_applet_icon_name(icon_name)` - specifies the full-color applet icon using an icon name
@@ -46,9 +52,12 @@ Inherits from Applet
 ## TextApplet (orientation, panel_height, instance_id)
 Creates an applet with just text in the panel
 Inherits from Applet
-    orientation - indicates whether the applet is on the top panel or the bottom (passed to main in your applet.js file)
-    panelHeight - specifies the height of the panel (passed to main in your applet.js file)
-    instance_id - the unique id associated with a specific applet instance (passed to main in your applet.js file)
+
+`orientation` - indicates whether the applet is on the top panel or the bottom (passed to main in your applet.js file)
+
+`panelHeight` - specifies the height of the panel (passed to main in your applet.js file)
+
+`instance_id` - the unique id associated with a specific applet instance (passed to main in your applet.js file)
 
 ### Public methods
 `set_applet_label(text)` - set the text that appears in the panel
@@ -56,9 +65,12 @@ Inherits from Applet
 ## TextIconApplet (orientation, panel_height, instance_id)
 Creates an applet with both icon and text in the panel
 Inherits from Applet
-    orientation - indicates whether the applet is on the top panel or the bottom (passed to main in your applet.js file)
-    panelHeight - specifies the height of the panel (passed to main in your applet.js file)
-    instance_id - the unique id associated with a specific applet instance (passed to main in your applet.js file)
+
+`orientation` - indicates whether the applet is on the top panel or the bottom (passed to main in your applet.js file)
+
+`panelHeight` - specifies the height of the panel (passed to main in your applet.js file)
+
+`instance_id` - the unique id associated with a specific applet instance (passed to main in your applet.js file)
 
 ### Public methods
 `set_applet_label(text)` - set the text that appears in the panel
@@ -68,15 +80,19 @@ Inherits from Applet
 ## AppletPopupMenu (launcher, orientation)
 Creates a popup menu attached to an applet, which respects screen size, panel height, etc.
 Inherits from PopupMenu.PopupMenu
-    launcher - the applet to which the menu is attached
-    orientation - the orientation that is passed to the applet, which tells the menu which side of the panel to draw on
+
+`launcher` - the applet to which the menu is attached
+
+`orientation` - the orientation that is passed to the applet, which tells the menu which side of the panel to draw on
 
 ## MenuItem (text, icon, callback)
 Creates a menu item with an icon and text that can be added to a popup menu
 Inherits from PopupMenu.PopupMenuItem
-    text - the text to appear on the menu item
-    icon - the icon name of the icon
-    callback - the function to be called when the menu item is activated
+`text` - the text to appear on the menu item
+
+`icon` - the icon name of the icon
+
+`callback` - the function to be called when the menu item is activated
 
 ### Public methods
 `clone()` - creates a duplicate of the menu item instance
