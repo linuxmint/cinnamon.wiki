@@ -65,3 +65,19 @@ _____________________________________
     dpkg-buildpackage
 
 This produces a cinnamon deb file in the parent directory, which you can install with gdebi or dpkg -i.
+
+
+### Optional: Compiling from the stable branch
+
+The instructions above compile muffin and Cinnamon from their "master" branch, which isn't always stable. To compile from the stable branch, you need to to the following (for both muffin and Cinnamon):
+    
+    cd muffin
+    git checkout -b stable origin/stable
+    dpkg-buildpackage
+
+And for cinnamon:
+
+    cd Cinnamon
+    git checkout -b stable origin/stable
+    ./autogen.sh
+    dpkg-buildpackage
