@@ -21,3 +21,5 @@ __Questions__
 _I'm thinking in whatever directory structure we store our 'active' configurations (in ~/.cinnamon/appletconfig/applet@mtwebster.org for instance) we can suffix the file with the instance ID, or place it in a subdir of that directory with the subdir named for the instance ID._
 
 * Gauravjuvekar:I'm thinking we adjust the settings via cinnamon-settings with a link to it from the context menu of applets. The new cinnamon-settings includes a desklets settings option(which we should populate with adjustable settings of each desklet) and do a similar thing for applets.
+
+* Douze : I need to add a password input text in the settings but i don't find a way to do it in the Widget Types References. There's not "password" widget element neither an attribute on the entry element to do that. How can i do?
