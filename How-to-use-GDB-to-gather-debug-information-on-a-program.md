@@ -64,7 +64,7 @@ c (or continue)
 
 to do this using the G_DEBUG flag I find it easier to actually be root than using sudo, to make sure that environment variable is respected:
 ````
-sudo su
+sudo su (for ubuntu, otherwise just su should be fine)
 G_DEBUG=fatal_warnings gdb
 ......
 ````
