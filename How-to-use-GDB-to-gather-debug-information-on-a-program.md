@@ -45,3 +45,26 @@ Run this instead:
 
 Execution will halt at every glib warning - you can get a backtrace (`bt`), or keep going (`c`).
 
+
+##### Debugging Cinnamon
+
+To debug things that actually constitute your environment (the DE), you should ssh in from another PC (or smartphone) - it can be done in tty, but you'll want to throw your computer out the window shortly after.
+
+From another computer/phone:
+
+(ssh into the computer running Cinnamon)
+(get the cinnamon process id - use `ps -A | grep cinnamon` or something)
+```
+sudo gdb
+set logging on              (this will log everything to gdb.txt on the main pc's home folder - useful later)
+attach <cinnamon pid>
+c (or continue)
+.... follow remaining steps above
+````
+
+to do this using the G_DEBUG flag I find it easier to actually be root than using sudo, to make sure that environment variable is respected:
+````
+sudo su
+G_DEBUG=fatal_warnings gdb
+......
+````
