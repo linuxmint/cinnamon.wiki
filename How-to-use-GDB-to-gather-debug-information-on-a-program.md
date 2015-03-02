@@ -37,4 +37,11 @@ One you're done you can just type:
 
 `quit`
 
+##### Debugging warnings
+
+Run this instead:
+
+`G_DEBUG=fatal_warnings gdb nemo`
+
+Execution will halt at every glib warning - you can get a backtrace (`bt`), or keep going (`c`).
 
