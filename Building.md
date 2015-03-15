@@ -50,17 +50,24 @@ Build and install in the following order.  Some packages are required to be *ins
 cinnamon-translations
 cinnamon-desktop
 cinnamon-menus
+
 **INSTALL PRECEDING PACKAGES**
+
 cinnamon-session
 cinnamon-settings-daemon
 cinnamon-screensaver
 cjs
+
 **INSTALL PRECEDING PACKAGES**
+
 cinnamon-control-center
 muffin
+
 **INSTALL PRECEDING PACKAGES**
+
 cinnamon
 nemo
+
 **INSTALL PRECEDING PACKAGES**
 
 ####To build a package:
