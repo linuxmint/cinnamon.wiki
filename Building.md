@@ -19,52 +19,69 @@ For instance, here's how it should look in Linux Mint 13:
 
 
 ____________________________________
-### Install all the packages needed to compile muffin and cinnamon
+### Install all the packages needed to compile the cinnamon stack
 
 ####In a terminal:
 
     apt-get update
     apt-get install dpkg-dev
-    apt-get build-dep muffin
-    apt-get build-dep cinnamon
+    sudo apt-get build-dep cinnamon cinnamon-control-center cinnamon-desktop cinnamon-menus cinnamon-screensaver cinnamon-session cinnamon-settings-daemon cinnamon-translations cjs muffin nemo
 
 ____________________________________
 ### Get the latest git code for muffin and cinnamon
 
 ####In a terminal:
 
-    git clone git://github.com/linuxmint/muffin.git
     git clone git://github.com/linuxmint/Cinnamon.git
-
+    git clone git://github.com/linuxmint/cinnamon-control-center.git
+    git clone git://github.com/linuxmint/cinnamon-desktop.git
+    git clone git://github.com/linuxmint/cinnamon-menus.git
+    git clone git://github.com/linuxmint/cinnamon-screensaver.git
+    git clone git://github.com/linuxmint/cinnamon-session.git
+    git clone git://github.com/linuxmint/cinnamon-settings-daemon.git
+    git clone git://github.com/linuxmint/cinnamon-translations.git
+    git clone git://github.com/linuxmint/cjs.git
+    git clone git://github.com/linuxmint/muffin.git
+    git clone git://github.com/linuxmint/nemo.git
 ____________________________________
-### Compile and install the new Muffin
+### Compile and install the stack
+Build and install in the following order.  Some packages are required to be *installed* prior to building later packages.  See below for how to build and install.
 
-####In a terminal:
+cinnamon-translations
+cinnamon-desktop
+cinnamon-menus
+**INSTALL PRECEDING PACKAGES**
+cinnamon-session
+cinnamon-settings-daemon
+cinnamon-screensaver
+cjs
+**INSTALL PRECEDING PACKAGES**
+cinnamon-control-center
+muffin
+**INSTALL PRECEDING PACKAGES**
+cinnamon
+nemo
+**INSTALL PRECEDING PACKAGES**
 
-    cd muffin
-    dpkg-buildpackage
-    cd ..   # the .deb files are in the parent directory
+####To build a package:
 
-Then make sure to install the packages you just built, in particular:
+    cd *package-name*
+    dpkg-buildpackage      ** Add -j# after this if you want to use multiple cores (faster) - replace # with number of cores
+    cd ..
 
-    libmuffin-dev
-    gir1.2-muffin-3.0
-    libmuffin0
-    muffin (not needed to compile cinnamon, but you may as well if muffin is already installed on your system)
-    muffin-common
+####To install a package:
+    sudo dpkg -i *package-name*
 
-To install these, you can use "dpkg -i" in the terminal. Assuming there are no other debs in the directory, you could type "sudo dpkg -i *.deb".
 
-_____________________________________
-### Compile and install the new Cinnamon
 
-#### In a terminal:
 
-    cd Cinnamon
-    ./autogen.sh
-    dpkg-buildpackage
 
-This produces a cinnamon deb file in the parent directory, which you can install with gdebi or dpkg -i.
+
+
+
+
+
+
 
 
 ### Optional: Compiling from the stable branch
