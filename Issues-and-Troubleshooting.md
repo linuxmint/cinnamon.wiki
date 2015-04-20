@@ -4,7 +4,7 @@ So you're having a problem with Cinnamon, or you've uncovered some nasty bug.  W
 
 ###Check existing issues:
 
-Have a look at [Cinnamon Issues](https://github.com/linuxmint/Cinnamon/issues).  You can search by keywords, and maybe find someone who has already encountered the same problem as you.  If so, there could already be some resolution or answer for it.  You can add a comment to the existing issue ("Hey I'm encountering this also") and you will be notified by email if any progress or updates are made to the issue - note, you will need to open a Github account to do this.
+Have a look at [Cinnamon Issues](https://github.com/linuxmint/Cinnamon/issues).  You can search by keywords, and maybe find someone who has already encountered the same problem as you.  If so, there could already be some resolution or answer for it.  You can click the "subscribe" button on the issue page to get email notifications if any progress or updates are made to the issue - note, you will need to open a Github account to do this.
 
 If you can't find anything there...
 
@@ -21,6 +21,8 @@ Go back to [Cinnamon Issues](https://github.com/linuxmint/Cinnamon/issues).  Go 
 * Provide exact steps to reproduce the error
 * Tell us what you _expected_ to happen
 * Tell us what _actually_ happened
+
+Note that you *don't* have to include all these information all the time. Eg if your issue is about Cinnamon crashing under certain circumstances, you don't have to say "I expect Cinnamon to not crash" - we all know that and it sounds stupid.
 
 By opening a new issue, you will be automatically subscribed to that issue, and receive notifications of any updates to it by the development team or other users.  Don't hesitate to add more information if you discover something else - every little bit can help towards solving a problem.
 
