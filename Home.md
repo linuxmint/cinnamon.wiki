@@ -17,8 +17,9 @@ Welcome to the Cinnamon wiki!
 ## Reference
 [Development](https://github.com/linuxmint/Cinnamon/wiki/Development)
 * [[Development] General structure](https://github.com/linuxmint/Cinnamon/wiki/%5BDevelopment%5D-General-structure)
-* [[development] applets](https://github.com/linuxmint/Cinnamon/wiki/%5Bdevelopment%5D-applets)
-* [[development] extensions](https://github.com/linuxmint/Cinnamon/wiki/%5Bdevelopment%5D-extensions)
+* [[Development] Applets](https://github.com/linuxmint/Cinnamon/wiki/%5Bdevelopment%5D-applets)
+* [[Development] Extensions](https://github.com/linuxmint/Cinnamon/wiki/%5Bdevelopment%5D-extensions)
+* [[Development] Coding tips](https://github.com/linuxmint/Cinnamon/wiki/General-coding-tips)
 
 Spices settings
 * [Applet, Desklet and Extension Settings](https://github.com/linuxmint/Cinnamon/wiki/Applet,-Desklet-and-Extension-Settings)
