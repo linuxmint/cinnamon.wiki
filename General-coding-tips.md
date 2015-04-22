@@ -106,7 +106,7 @@ for (let i = 0, len = array.length; i < len; i ++) {
     doSomething();
 }
 ````
-Depending on the array size, the cached version can more than 5 times faster. We can also use a whilel loop (documented below), but the speed gain is not as significant.
+Depending on the array size, the cached version can more than 5 times faster. We can also use a while loop (documented below), but the speed gain is not as significant.
 
 ### Using built-in functions
 Javascript is interpreted. The JS interpreted is compiled. Code inside the interpreter is *always* faster than JS code, despite what jsperf.com tries to tell you. Write your own test code on your machine using cjs, instead of trusting that jsperf is doing it properly.
@@ -160,7 +160,7 @@ while (i--) {
     doSomething(array[i]);
 }
 ````
-This works since non-zero values of `i` are treated as `true`, while zero is treated as `false`. So the loop keeps running until `i` goes to 0. How do these three methods compare? Turns out `while` loop is faster by about 10%. This assumes that the `doSomething` is actually `doNothing`. In reality, the loop content is usually *much* slower than the loop itself.
+This works since non-zero values of `i` are treated as `true`, while zero is treated as `false`. So the loop keeps running until `i` goes to 0. How do these three methods compare? Turns out `while` loop is faster by about 10%. This assumes that the `doSomething` is actually `doNothing`. In reality, the loop content is usually *much* slower than the loop itself. Note that this reverses the order of looping through the array, which may or may not be significant.
 
 ### Searching for elements
 You have an array of things, and you want to search for `0`. The obvious solution is
