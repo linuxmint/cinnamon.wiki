@@ -109,14 +109,14 @@ for (let i = 0, len = array.length; i < len; i ++) {
 Depending on the array size, the cached version can more than 5 times faster. We can also use a while loop (documented below), but the speed gain is not as significant.
 
 ### Using built-in functions
-Javascript is interpreted. The JS interpreted is compiled. Code inside the interpreter is *always* faster than JS code, despite what jsperf.com tries to tell you. Write your own test code on your machine using cjs, instead of trusting that jsperf is doing it properly.
+[`forEach`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) and [`map`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/map) are *awesome* but easily forgotten ([`indexOf`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf) is also awesome but seldom forgotten). These built-in functions are many times faster than using home-made for loops on my machine. We are not counting in percents.
 
-In particular, [`forEach`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) and [`map`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/map) are *awesome* but easily forgotten ([`indexOf`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf) is also awesome but seldom forgotten). These built-in functions are many times faster than using home-made for loops on my machine. We are not counting in percents.
+Note that the `for`-loop itself is not slow. In fact the `for` loop is quite quick. It is reading `array[j]` that is the bottleneck.
 
 #### forEach
 Using `for` loop:
 ````
-for (let i = 0; i < array.length; i++) {
+for (let i = 0, len = array.length; i < len; i++) {
     doSomething(array[i]);
 }
 ````
@@ -130,7 +130,7 @@ This is much faster, makes the intention clear (you do something *for each* item
 #### Map
 Using a `for` loop:
 ````
-for (let i = 0; i < array.length; i ++) {
+for (let i = 0, len = array.length; i < len; i ++) {
     array[i] = doSomething(array[i]);
 }
 ````
