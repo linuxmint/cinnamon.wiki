@@ -12,8 +12,6 @@ Welcome to the Cinnamon wiki!
 
 [TODO LIST](https://github.com/linuxmint/Cinnamon/wiki/TODO-LIST)
 
-[Applet settings discussion](https://github.com/linuxmint/Cinnamon/wiki/Applet-settings-discussion)
-
 ## Reference
 [Development](https://github.com/linuxmint/Cinnamon/wiki/Development)
 * [[Development] General structure](https://github.com/linuxmint/Cinnamon/wiki/%5BDevelopment%5D-General-structure)
