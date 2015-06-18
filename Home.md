@@ -6,6 +6,8 @@ Welcome to the Cinnamon wiki!
 
 [Branches and important things to know](https://github.com/linuxmint/Cinnamon/wiki/Branches-and-important-things-to-know)
 
+[Trying out the latest Cinnamon without building it.](https://github.com/linuxmint/Cinnamon/wiki/Trying-out-the-latest-Cinnamon-without-building-it.)
+
 [TODO LIST](https://github.com/linuxmint/Cinnamon/wiki/TODO-LIST)
 
 ## Reference
