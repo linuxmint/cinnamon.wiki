@@ -13,7 +13,6 @@ Welcome to the Cinnamon wiki!
 ## Reference
 [Development](https://github.com/linuxmint/Cinnamon/wiki/Development)
 * [[Development] General structure](https://github.com/linuxmint/Cinnamon/wiki/%5BDevelopment%5D-General-structure)
-* [[Development] Applets](https://github.com/linuxmint/Cinnamon/wiki/%5Bdevelopment%5D-applets)
 * [[Development] Extensions](https://github.com/linuxmint/Cinnamon/wiki/%5Bdevelopment%5D-extensions)
 * [[Development] Coding tips](https://github.com/linuxmint/Cinnamon/wiki/General-coding-tips)
 
