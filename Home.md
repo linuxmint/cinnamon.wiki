@@ -4,8 +4,6 @@ Welcome to the Cinnamon wiki!
 
 [Translations](https://github.com/linuxmint/Cinnamon/wiki/Translations)
 
-[Trying out the latest Cinnamon without building it.](https://github.com/linuxmint/Cinnamon/wiki/Trying-out-the-latest-Cinnamon-without-building-it.)
-
 [Branches and important things to know](https://github.com/linuxmint/Cinnamon/wiki/Branches-and-important-things-to-know)
 
 [TODO LIST](https://github.com/linuxmint/Cinnamon/wiki/TODO-LIST)
@@ -21,5 +19,3 @@ Spices settings
 
 [Theming](https://github.com/linuxmint/Cinnamon/wiki/Theming)
 * [CSS reference](https://github.com/linuxmint/Cinnamon/wiki/Theming,-CSS-reference)
-
-[popupMenu.js](https://github.com/linuxmint/Cinnamon/wiki/API-reference-%5BpopupMenu.js%5D)
