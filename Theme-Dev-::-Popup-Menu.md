@@ -1,10 +1,6 @@
-### Example
-![Cinnamon 3.2 Popup Menu](https://dl.dropboxusercontent.com/u/60521097/cinnamon-3_2-popup-menu.png)
+![Cinnamon 3.2 Popup Menu](https://dl.dropboxusercontent.com/u/60521097/cinnamon-3_2-popup-menu.png) &nbsp;&nbsp;&nbsp; ![Cinnamon 3.2 Popup Menu](https://dl.dropboxusercontent.com/u/60521097/cinnamon-3_2-popup-menu-with-open-submenu.png)
 
-### Example With An Open Submenu
-![Cinnamon 3.2 Popup Menu](https://dl.dropboxusercontent.com/u/60521097/cinnamon-3_2-popup-menu-with-open-submenu.png)
-
-### Element Structure Including Style Classes 
+## Element Structure
 ```html
 <StBin class="menu bottom|top|left|right">
 	<CinnamonGenericContainer>
