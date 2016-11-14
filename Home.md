@@ -20,4 +20,5 @@ Spices settings
 * [Applet, Desklet and Extension Settings Reference](https://github.com/linuxmint/Cinnamon/wiki/Applet,-Desklet-and-Extension-Settings-Reference)
 
 [Theming](https://github.com/linuxmint/Cinnamon/wiki/Theming)
+* [Popup Menu](https://github.com/linuxmint/Cinnamon/wiki/Theme-Dev-::-Popup-Menu)
 * [CSS reference](https://github.com/linuxmint/Cinnamon/wiki/Theming,-CSS-reference)
