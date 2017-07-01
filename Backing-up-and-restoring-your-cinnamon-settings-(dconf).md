@@ -1,3 +1,5 @@
+**To backup:**
+
 From a terminal, run:
 
 `dconf dump /org/cinnamon/ > backup_of_my_cinnamon_settings`
@@ -5,14 +7,14 @@ From a terminal, run:
 save the `backup_of_my_cinnamon_settings` file somewhere for later
 
 
-to reset to defaults:
+**To reset to defaults:**
 
 `dconf reset -f /org/cinnamon/`
 
 Note, cinnamon may freeze or crash doing this
 
 
-To restore all your settings:
+**To restore all your settings:**
 
 `dconf load /org/cinnamon/ < backup_of_my_cinnamon_settings`
 
