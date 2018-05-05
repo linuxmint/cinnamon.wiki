@@ -6,35 +6,35 @@ Applet, Desklet and Extension Settings Reference
 
 Widget Types and required fields
 -
-###checkbox    
+### checkbox    
 * type : should be "checkbox"
 * default : **true** or **false** (no quotes)
 * description : String describing the setting
 
 A simple checkbox that controls a **boolean** type value
 ___
-###entry
+### entry
 * type : should be "entry"
 * default : default string value
 * description : String describing the setting
 
 A text entry field that stores a **string**
 ___
-###colorchooser
+### colorchooser
 * type : should be "colorchooser"
 * default : default color string - can be `"red"` or `"rgba(x,x,x,x)"`, etc...
 * description : String describing the setting
 
 A Color button that lets you choose a RGBA color code as a **string**
 ___
-###keybinding
+### keybinding
 * type : should be "keybinding"
 * default : default keybinding string - i.e. "<Control>F8" or other string parseable by gtk_accelerator_parse.
 * description : String describing the setting
 
 An input that allows you to select a keybinding for an action.
 ___
-###radiogroup
+### radiogroup
 * type : should be "radiogroup"
 * default : default value from the list of options, or it can be a custom value if `custom` is defined
 * description : String describing the setting
@@ -51,7 +51,7 @@ options might be:
     }
 
 ___
-###filechooser
+### filechooser
 * type : should be "filechooser"
 * description : String describing the setting
 * default : Default filename to use
@@ -59,14 +59,14 @@ ___
 
 Opens a file picker dialog to allow you to choose a filename.  If `select-dir` is `true`, it will only allow directories to be selected.  Stores as a **string**.
 ___
-###iconfilechooser
+### iconfilechooser
 * type : should be "iconfilechooser"
 * description : String describing the setting
 * default : default icon path or icon name to use
 
 Provides a preview button and text entry field.  You can open a file dialog to pick an image-type file, or enter a registered icon name in the text field.  Stores as a **string**.
 ___
-###combobox
+### combobox
 * type : should be "combobox"
 * default : default value to set
 * description : String describing the setting
@@ -74,7 +74,7 @@ ___
 
 Provides a dropdown list from which you can select from `description:value` pairs defined by `options`.  The values can be **string**, **number**, or **boolean**.
 ___
-###spinbutton
+### spinbutton
 * type : should be "spinbutton"
 * default : default value to use - int or leading
 * min : minimum value
@@ -85,7 +85,7 @@ ___
 
 Provides a spin button and entry for changing setting a **number** value.  This can be integer or floating point format.  For floating point, all values must have leading 0's.
 ___
-###scale
+### scale
 * type : should be "scale"
 * default : default value to use - int or leading
 * min : minimum value
@@ -95,33 +95,32 @@ ___
 
 Provides a scale widget to allow you to pick a **number** value between min and max, by step amount.  Integer or floating point numbers can be used.  For floating point, all values must have leading 0's.
 ___
-###generic
+### generic
 * type : should be "generic"
 * default : default value
 
 A generic storage object for any type of value.  This is generally intended for internal settings that won't be adjusted by the user.  For example, a history, or most recent command.  There is no corresponding widget for it in Cinnamon Settings.
 ___
-###header
+### header
 * type : should be "header"
 * description : String to display as a bold header
 
 A *non-setting* widget, this provides a bold-faced label for assisting in organizing your settings
 ___
-###separator
+### separator
 * type : should be "separator"
 
 A *non-setting* widget, this draws a horizontal separator for assisting in organizing your settings
 ___
-###button
+### button
 * type : should be "button"
 * description : Label for the button
 * callback : string of callback method name (no "this", just "myFunc")
 
 A *non-setting* widget, this provides a button, which, when clicked, activates the `callback` method in your applet.  **Note: the callback value should be a string of the method name only.  For instance, to call `this.myCallback()`, you would put "myCallback" for the callback value.**
 ___
-###Additional Setting Options
 
-###These fields can be added to any widget:
+### These fields can be added to any widget:
 
 * `indent: true`   -   Indent the widget by , to help with organizing your layout
 * `dependency : <key>` - where *key* is the name of a **checkbox** setting.  If that checkbox setting is un-checked, this setting will be made insensitive (greyed out).  **NOTE:** The checkbox must occur **before** the setting that depends on it.
