@@ -25,7 +25,7 @@ Directory for extensions:
 
 **settings-schema.json**  
   * since Cinnamon 1.8
-  * https://github.com/linuxmint/Cinnamon/wiki/Applet,-Desklet-and-Extension-Settings
+  * https://github.com/linuxmint/Cinnamon/wiki/Applet,-Desklet-and-Extension-Settings-Reference
 
 
 ## Metadata Example
