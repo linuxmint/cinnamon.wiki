@@ -10,7 +10,7 @@ override value on the objects further down the cascade.
 Normal values are the default color of the theme and the font(s)
 and font sizing info for the theme.
 
-####Panel
+#### Panel
 
 `#panel {}` `#panelLeft {}` `#panelCenter {}` `#panelRight {}`
 
