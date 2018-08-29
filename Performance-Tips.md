@@ -1,6 +1,6 @@
 ### General
 
-* `CLUTTER_DEFAULT_FPS` defaults to 60. While this is adequate to prevent tearing on many displays, some displays are off by a fraction of 1 Hz. If your display's refresh rate is 59.97 Hz, then setting `CLUTTER_DEFAULT_FPS=59.97` in /etc/environment can improve input latency.
+* `CLUTTER_DEFAULT_FPS` defaults to 60. While this is adequate for many displays, some displays are off by a fraction of 1 Hz. If your display's refresh rate is 59.97 Hz, then setting `CLUTTER_DEFAULT_FPS=59.97` in /etc/environment can improve input latency.
 
 ### Nvidia
 
@@ -10,7 +10,7 @@
   * `CLUTTER_VBLANK=none` will disable Muffin's vblank implementation. The only way to reduce tearing in this scenario is to enable Nvidia's "Force Composition Pipeline" setting, which could increase input latency compared to when `CLUTTER_VBLANK` is enabled, and flipping is enabled. This may vary depending on the hardware and the number of monitors in use.
   * If desktop animations and movements are jittery, enabling `TripleBuffer` in xorg.conf can make compositor motion more fluid by adding a third buffer to vblanking.
     * See the [complete documentation](https://us.download.nvidia.com/XFree86/Linux-x86/390.48/README/xconfigoptions.html) for Nvidia's Xorg configuration options.
-  * Setting the preferred PowerMizer mode to "Prefer Maximum Performance" can improve compositing performance, at the cost of increased power usage and heat disipation.
+  * Setting the preferred PowerMizer mode to "Prefer Maximum Performance" can improve compositing performance, at the cost of increased power usage.
 
 ### Mesa
 
