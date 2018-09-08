@@ -1,7 +1,3 @@
-### General
-
-* `CLUTTER_DEFAULT_FPS` defaults to 60. While this is adequate for many displays, some displays are off by a fraction of 1 Hz. If your display's refresh rate is 59.97 Hz, then setting `CLUTTER_DEFAULT_FPS=59.97` in /etc/environment can improve input latency.
-
 ### Nvidia
 
   * Use "Allow Flipping" in Nvidia Settings. This allows OpenGL to swap buffers, which is needed by the method Muffin uses for syncing to vblank.
@@ -14,5 +10,5 @@
 
 ### Mesa
 
-  * The `CLUTTER_VBLANK=none` work-around can work with Mesa as well if the `TearFree` option is enabled in the Xorg configuration. Ensuring `CLUTTER_DEFAULT_FPS` matches the display's exact refresh rate could be an alternative approach if input latency is the issue.
+  * The `CLUTTER_VBLANK=none` work-around can work with Mesa as well if the `TearFree` option is enabled in the Xorg configuration.
     * See Xorg configuration options for [Intel](http://manpages.ubuntu.com/manpages/bionic/man4/intel.4.html) and [AMDGPU](http://manpages.ubuntu.com/manpages/bionic/man4/amdgpu.4.html).
