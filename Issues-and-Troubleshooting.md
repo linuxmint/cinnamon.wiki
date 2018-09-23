@@ -8,7 +8,7 @@ Have a look at [Cinnamon Issues](https://github.com/linuxmint/Cinnamon/issues). 
 
 If you can't find anything there...
 
-###Try out the latest version:
+### Try out the latest version:
 
 Cinnamon has a very rapid development pace.  Many bugs are created, discovered, and fixed before half of us know what happened.  It could be the problem you're having has already been resolved in the latest build of Cinnamon.  If you're running Mint or Ubuntu and want to try out the latest (updated daily,) check out [Installing Cinnamon nightlies](https://github.com/linuxmint/Cinnamon/wiki/Trying-out-the-latest-Cinnamon-without-building-it.).  Many other distros also have up-to-the-minute builds and packages (Arch users check out the AUR, for instance.)  See if your issue still exists after updated to the latest and greatest Cinnamon.  If it does, then...
 
@@ -16,13 +16,22 @@ Cinnamon has a very rapid development pace.  Many bugs are created, discovered, 
 
 Go back to [Cinnamon Issues](https://github.com/linuxmint/Cinnamon/issues).  Go ahead and create a [new issue](https://github.com/linuxmint/Cinnamon/issues/new).  Try to be as descriptive as possible, and if possible,
 
-* Tell us what Linux distro you're running (Mint 13, Ubuntu 12.04, etc...)
+* Tell us what Linux distro you're running (Mint 19, Ubuntu 18.04, etc...)
 * Provide the version of Cinnamon you're running (`cinnamon --version` from the terminal, or if you followed the previous instructions, say 'running nightlies')
 * Provide exact steps to reproduce the error
 * Tell us what you _expected_ to happen
 * Tell us what _actually_ happened
+* Attach logging output from ~/.xsession-errors or /var/log/syslog
 
-Note that you *don't* have to include all these information all the time. Eg if your issue is about Cinnamon crashing under certain circumstances, you don't have to say "I expect Cinnamon to not crash" - we all know that and it sounds stupid.
+Note that you *don't* have to always include all of this information. For example, if your issue is about Cinnamon crashing under certain circumstances, you don't have to say "I expect Cinnamon to not crash" - we all know that and it sounds stupid. In this case though it would be beneficial to try to get a GDB trace. 
+
+### Getting a GDB trace after a Cinnamon crash
+- Ensure symbols from Cinnamon are installed from your distribution's repositories. On Mint, this would be the `cinnamon-dbg` package.
+- If using Mint, check System Reports (mintreport in bash), and see if a trace is already generated. Select the most recent Cinnamon entry, and click "Pastebin". Attach this URL to the issue. If no trace was generated, download [this script](https://github.com/linuxmint/Cinnamon/blob/master/utils/cin-debug-run) and give it executable permissions, and follow the remaining steps.
+- First, ensure you have a fallback DE installed such as Mate. Switch to another TTY (CTRL + ALT + F1) and kill the current Cinnamon process. Login, and enter `kill -9 $(pidof cinnamon)`. Switch back (CTRL + ALT + F7 in Mint and Ubuntu).
+  - This allows us to get the Cinnamon fallback prompt which will help revive Cinnamon correctly after we're done. Once back in the fallback session, move the prompt out of the way, and don't click "No".
+- Go to the directory you downloaded cin-debug-run, and in bash enter `cin-debug-run cinnamon --replace`. Try to reproduce the issue that occurred when it crashed. If it crashes, you should see a trace, which the developers can use to fix the bug. Copy it to a file and attach it to your Github issue. 
+- If you find yourself stranded with no window borders, go back to the other TTY and run `DISPLAY=:0 cinnamon-launcher`.
 
 By opening a new issue, you will be automatically subscribed to that issue, and receive notifications of any updates to it by the development team or other users.  Don't hesitate to add more information if you discover something else - every little bit can help towards solving a problem.
 
@@ -36,6 +45,6 @@ By all means, file an issue for it - again, being as descriptive as possible, an
 
 ### Other resources
 
-Feel free to connect to `irc.spotchat.org` with your favorite IRC client, and join us on `#linuxmint` if you have other questions for which you might need immediate assistance.
+Feel free to connect to `irc.spotchat.org` with your favorite IRC client, and join us on `#linuxmint-help` if you have other questions for which you might need immediate assistance.
 
 You can also go to the [forums](http://forums.linuxmint.com/viewforum.php?f=208) and ask questions there.
