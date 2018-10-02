@@ -11,7 +11,7 @@
 #### Optimus Laptops
 
 If you have an Optimus laptop and want to use the Nvidia GPU, you may need to enable DRM kernel mode setting for Nvidia to prevent screen tearing.
-- Edit /etc/default/grub and appending `nvidia-drm.modeset=1` to `GRUB_CMDLINE_LINUX_DEFAULT`,  after `quiet splash` with a space.
+- Edit /etc/default/grub and append `nvidia-drm.modeset=1` to `GRUB_CMDLINE_LINUX_DEFAULT`,  after `quiet splash` with a space.
 - Add these modules to /etc/initramfs-tools/modules:
 ```
 nvidia
