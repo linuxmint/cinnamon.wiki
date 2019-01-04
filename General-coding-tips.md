@@ -186,7 +186,7 @@ for (let i = 0, len = array.length; i < len; i++)
 ````
 Finally, a magic `while` loop:
 ````
-let i = 0;
+let i = array.length;
 while (i-- && array[i].bar != 0);
 ````
 Note that both returns `-1` if the item is not found. The execution times of the two loops are approximately the same. The loops are faster than `indexOf` for small arrays (<10 items), while slower for large arrays. The `for` loop is arguable more clear and the `while` loop is arguably more terse.
