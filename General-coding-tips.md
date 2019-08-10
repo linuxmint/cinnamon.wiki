@@ -75,7 +75,7 @@ Do you see why? In the first two runs, nothing happens. In the third run through
 
 What we want is a reverse loop:
 ````
-for (let i = array.length - 1; i != 0; i ++) {
+for (let i = array.length - 1; i != 0; i --) {
     if (array[i] == 3)
         array.splice(i, 1)
 }
