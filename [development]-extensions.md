@@ -20,7 +20,7 @@ Directory for extensions:
 ### Optional Files:
 
 **stylesheet.css**  
-  * will be automaticly loaded
+  * will be automatically loaded
 
 
 **settings-schema.json**  
