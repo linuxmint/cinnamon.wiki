@@ -31,7 +31,7 @@ For a python program:
 
 `thread apply all bt`
 
-Be prepared to supply the *entire* contents of the backtrace - there may (and probably will) be multiple pages, that you'll have to *spacebar* down to get to the end up - be sure to save all of this.
+Be prepared to supply the *entire* contents of the backtrace - there may (and probably will) be multiple pages, that you'll have to *spacebar* down to get to the end up - be sure to save all of this.  You can enter `set logging on` and then `set pagination off` from the gdb prompt to save all of the output to a `gdb.txt` file
 
 One you're done you can just type:
 
