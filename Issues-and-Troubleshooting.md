@@ -10,7 +10,7 @@ If you can't find anything there...
 
 ### Try out the latest version:
 
-Cinnamon has a very rapid development pace.  Many bugs are created, discovered, and fixed before half of us know what happened.  It could be the problem you're having has already been resolved in the latest build of Cinnamon.  If you're running Mint or Ubuntu and want to try out the latest (updated daily,) check out [Installing Cinnamon nightlies](https://github.com/linuxmint/Cinnamon/wiki/Trying-out-the-latest-Cinnamon-without-building-it.).  Many other distros also have up-to-the-minute builds and packages (Arch users check out the AUR, for instance.)  See if your issue still exists after updated to the latest and greatest Cinnamon.  If it does, then...
+Cinnamon has a very rapid development pace.  Many bugs are created, discovered, and fixed before half of us know what happened.  It could be the problem you're having has already been resolved in the latest build of Cinnamon.  If you're running Mint or Ubuntu and want to try out the latest (updated daily,) check out [Daily Builds](https://linuxmint-developer-guide.readthedocs.io/en/latest/daily_builds_ppa.html).  Many other distros also have up-to-the-minute builds and packages (Arch users check out the AUR, for instance.)  See if your issue still exists after updated to the latest and greatest Cinnamon.  If it does, then...
 
 ### Open a new issue:
 
@@ -23,7 +23,7 @@ Go back to [Cinnamon Issues](https://github.com/linuxmint/Cinnamon/issues).  Go 
 * Tell us what _actually_ happened
 * Attach logging output from ~/.xsession-errors or /var/log/syslog
 
-Note that you *don't* have to always include all of this information. For example, if your issue is about Cinnamon crashing under certain circumstances, you don't have to say "I expect Cinnamon to not crash" - we all know that and it sounds stupid. In this case though it would be beneficial to try to get a GDB trace. 
+By opening a new issue, you will be automatically subscribed to that issue, and receive notifications of any updates to it by the development team or other users.  Don't hesitate to add more information if you discover something else - every little bit can help towards solving a problem.
 
 ### Getting a GDB trace after a Cinnamon crash
 - Ensure symbols from Cinnamon are installed from your distribution's repositories. On Mint, this would be the `cinnamon-dbg` package.
@@ -32,8 +32,6 @@ Note that you *don't* have to always include all of this information. For exampl
   - This allows us to get the Cinnamon fallback prompt which will help revive Cinnamon correctly after we're done. Once back in the fallback session, move the prompt out of the way, and don't click "No".
 - Go to the directory you downloaded cin-debug-run, and in bash enter `cin-debug-run cinnamon --replace`. Try to reproduce the issue that occurred when it crashed. If it crashes, you should see a trace, which the developers can use to fix the bug. Copy it to a file and attach it to your Github issue. 
 - If you find yourself stranded with no window borders, go back to the other TTY and run `DISPLAY=:0 cinnamon-launcher`.
-
-By opening a new issue, you will be automatically subscribed to that issue, and receive notifications of any updates to it by the development team or other users.  Don't hesitate to add more information if you discover something else - every little bit can help towards solving a problem.
 
 ### Now what?
 
