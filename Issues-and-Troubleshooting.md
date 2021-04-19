@@ -41,7 +41,7 @@ So you've created a new issue.  Hopefully, very shortly, your issue will be conf
 
 ### I've got a suggestion to improve Cinnamon
 
-By all means, file an issue for it - again, being as descriptive as possible, and if one exists, provide examples of similar functionality.  Please understand that not every suggestion will make it into Cinnamon.  If you feel like trying your hand at implementing it yourself, by all means, check out [this](https://github.com/linuxmint/Cinnamon/wiki/Building) page if you're on Mint or Ubuntu.  Also be sure to check out the [Cinnamon official website](http://cinnamon.linuxmint.com/) for applets, themes and extensions that others have made.
+By all means, file an issue for it - again, being as descriptive as possible, and if one exists, provide examples of similar functionality.  Please understand that not every suggestion will make it into Cinnamon.  If you feel like trying your hand at implementing it yourself, by all means, check out the [Linux Mint Developer Guide](https://linuxmint-developer-guide.readthedocs.io/en/latest/index.html). Also be sure to check out the [Cinnamon spices website](https://cinnamon-spices.linuxmint.com/) for applets, themes and extensions that others have made.
 
 ### Other resources
 
