@@ -192,3 +192,11 @@ while (i-- && array[i].bar != 0);
 Note that both returns `-1` if the item is not found. The execution times of the two loops are approximately the same. The loops are faster than `indexOf` for small arrays (<10 items), while slower for large arrays. The `for` loop is arguable more clear and the `while` loop is arguably more terse.
 
 Of course, we also have to take into account the time used to read `foo.bar`. If a getter is used for the property (which is always the case if `foo` is a `GObject`), the reading time should be much more significant. In this case, using `map` and `indexOf` might be slower since we will have to read the value for *all* items in `array`, not up to the point where we find the thing we want.
+
+## Logging and inspecting things and viewing the log
+
+[See here](https://stackoverflow.com/a/72709300/1658543)
+
+## Reloading the applet without restarting the system
+
+[See here](https://stackoverflow.com/a/72709339/1658543)
