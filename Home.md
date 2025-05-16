@@ -11,6 +11,8 @@ Welcome to the Cinnamon wiki!
 [TODO LIST](https://github.com/linuxmint/Cinnamon/wiki/TODO-LIST)
 
 ## Reference
+[Linux Mint Developer Guide](https://linuxmint-developer-guide.readthedocs.io/en/latest/index.html)
+
 [Development](https://github.com/linuxmint/Cinnamon/wiki/Development)
 * [[Development] General structure](https://github.com/linuxmint/Cinnamon/wiki/%5BDevelopment%5D-General-structure)
 * [[Development] Extensions](https://github.com/linuxmint/Cinnamon/wiki/%5Bdevelopment%5D-extensions)
