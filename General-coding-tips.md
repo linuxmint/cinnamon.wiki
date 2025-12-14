@@ -7,7 +7,7 @@ In Cinnamon code, we see a lot of `Lang.bind(this, func)`. What does this actual
 We first start with how normal function scoping works. This is usually quickly forgotten once we learn about Lang.bind, after which we just wrap everything with Lang.bind.
 
 If you define a function, it *can* access variables outside it when defined. For example (assuming an imaginary `print` function)
-````
+````javascript
 let x = 42;
 let func = function() {
     print(x);
@@ -17,7 +17,7 @@ func(); // Prints 42
 This successfully prints `42`. This is the normal way of using Javascript. There is *no* need for `Lang.bind`.
 
 What `Lang.bind` does is it scopes `this`. If you are declaring an object prototype, and want to do this:
-````
+````javascript
 this.x = 42;
 let func = function() {
     print(this.x);
@@ -25,7 +25,7 @@ let func = function() {
 func(); // Prints undefined
 ````
 It fails miserably. `this` is not a variable. It is not passed to the function. Instead, you should do this:
-````
+````javascript
 this.x = 42;
 let func = Lang.bind(this, function() {
     print(this.x);
@@ -33,7 +33,7 @@ let func = Lang.bind(this, function() {
 func(); // Prints 42
 ````
 You can also bind the function to something else, eg
-````
+````javascript
 this.x = {'a': 42};
 let func = Lang.bind(this.x, function() {
     print(this.a);
@@ -44,7 +44,7 @@ You have been warned. Eventually you will abuse `Lang.bind` and use it everywher
 
 ### Variable scoping
 In Cinnamon most variables are declared using `let`, while "normal" javascript usually uses `var`. The difference is that the scope of `let` is the block it was defined in, while the scope of `var` is the *function* it was defined in. Refer to the following code:
-````
+````javascript
 function foo() {
     let bar0 = 0;
     var bar1 = 1;
@@ -65,7 +65,7 @@ Most code in Cinnamon uses `let`, and it doesn't make a huge difference. But som
 Suppose we have an array `array = [1, 2, 3, 3, 2, 3]`. We want to remove all occurences of `3`.
 
 The following code is wrong.
-````
+````javascript
 for (let i = 0; i < array.length; i ++){
     if (array[i] == 3)
         array.splice(i, 1);
@@ -74,14 +74,14 @@ for (let i = 0; i < array.length; i ++){
 Do you see why? In the first two runs, nothing happens. In the third run through the loop, `i = 2` and `array[i] = 3`. So we remove an item from the array. Then new array is `array = [1, 2, 3, 2, 3]`. Then we go on with `i = 3`. `array[3] = 2`, nothing happens. Then `i = 4`, `array[4] = 3` and it is removed. Then the `for`-loop stops. We are left with `array = [1, 2, 3, 2]`. Oops! A `3` is still there. Whenever we remove an item, the following items are shifted leftwards. This is bad.
 
 What we want is a reverse loop:
-````
+````javascript
 for (let i = array.length - 1; i != 0; i --) {
     if (array[i] == 3)
         array.splice(i, 1)
 }
 ````
 This is sometimes written as
-````
+````javascript
 let i = array.length;
 while (i--) {
     if (array[i] == 3)
@@ -95,13 +95,13 @@ However, if you are writing new code, it doesn't hurt to do things the fast ways
 
 ### Array-length caching
 This is a well-known trick. The usual way of writing a `for` loop is
-````
+````javascript
 for (let i = 0; i < array.length; i ++) {
     doSomething();
 }
 ````
 This is slow since we have to read the length of the array every time. It is much faster if we do
-````
+````javascript
 for (let i = 0, len = array.length; i < len; i ++) {
     doSomething();
 }
@@ -115,13 +115,13 @@ Note that the `for`-loop itself is not slow. In fact the `for` loop is quite qui
 
 #### forEach
 Using `for` loop:
-````
+````javascript
 for (let i = 0, len = array.length; i < len; i++) {
     doSomething(array[i]);
 }
 ````
 Using `forEach`:
-````
+````javascript
 array.forEach(function(item) {
     doSomething(item);
 })
@@ -129,13 +129,13 @@ array.forEach(function(item) {
 This is much faster, makes the intention clear (you do something *for each* item in `array`), and can make things shorter if the name of the array is long.
 #### Map
 Using a `for` loop:
-````
+````javascript
 for (let i = 0, len = array.length; i < len; i ++) {
     array[i] = doSomething(array[i]);
 }
 ````
 Using `map`:
-````
+````javascript
 array.map(function(item) {
     return doSomething(item);
 })
@@ -148,13 +148,13 @@ Here I define a "magic while loop" as using while loops where it isn't the obvio
 
 ### Replacing for loops
 We can use a normal (cached) `for` loop:
-````
+````javascript
 for (let i = 0, len = array.length; i < len; i++) {
     doSomething(array[i]);
 }
 ````
 The magic `while` loop looks like this:
-````
+````javascript
 let i = array.length;
 while (i--) {
     doSomething(array[i]);
@@ -164,18 +164,18 @@ This works since non-zero values of `i` are treated as `true`, while zero is tre
 
 ### Searching for elements
 You have an array of things, and you want to search for `0`. The obvious solution is
-````
+````javascript
 array.indexOf(0)
 ````
 This is, unsurprisingly, the fastest. But what if we want to see if `foo.bar == 0` for each `foo` in `array`? There are 3 possible solutions. We can keep using array, but do a map beforehand:
-````
+````javascript
 let array2 = array.map(function(foo) {
     return foo.bar;
 });
 array2.indexOf(0)
 ````
 We can use a (cached) `for` loop:
-````
+````javascript
 let pos = -1;
 for (let i = 0, len = array.length; i < len; i++)
     if (array[i].bar == 0) {
@@ -185,7 +185,7 @@ for (let i = 0, len = array.length; i < len; i++)
 }
 ````
 Finally, a magic `while` loop:
-````
+````javascript
 let i = array.length;
 while (i-- && array[i].bar != 0);
 ````
